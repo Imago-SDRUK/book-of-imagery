@@ -66,9 +66,9 @@ Although gridded sources such as HadUK-Grid provide high-resolution raster data,
 
 ## Indicators by hazard domain
 
-This section describes the four environmental hazards covered in the current *CLiVE* release: air temperature, precipitation, air pollution, and flooding. For each domain, we describe the source data, the indicators we derive and how they are computed, and the spatial patterns they reveal. All indicators are harmonised to standard UK statistical geographies matched to each source's spatial resolution (MSOAs and LADs for air temperature, precipitation and air pollution; LSOAs and MSOAs for flooding), so they can be linked directly to other social, health and economic data.
+This section describes the four environmental hazards covered in the current *CLiVE* release: air temperature, precipitation, air pollution, and flooding. For each domain, we describe the source data, the indicators we derive and how they are computed, and the spatial patterns they reveal. All indicators are harmonised to standard UK statistical geographies matched to each source's spatial resolution (MSOAs and LADs for air temperature, precipitation and air pollution; LSOAs and MSOAs for flooding), so they can be linked directly to other social, health and economic data. For Scotland and Northern Ireland, the MSOA-level files use the equivalent Intermediate Zones and Super Data Zones.
 
-Because *CLiVE* distributes each domain as a ready-to-use dataset indexed by standard UK area codes, loading and visualising an indicator requires only a few lines of code. The R example below reads the 2023 MSOA air pollution release, inspects its columns (`geo_code`, `geo_label`, `year`, `pm2.5_mean`, and the monthly means `pm2.5_mean_01` to `pm2.5_mean_12`), and maps annual mean PM~2.5~ concentration across UK MSOAs (producing a map like @fig-pm25).
+Because *CLiVE* distributes each domain as a ready-to-use dataset indexed by standard UK area codes, loading and visualising an indicator requires only a few lines of code. All *CLiVE* datasets are openly available from the [Imago data catalogue](https://data.imago.ac.uk/datasets?groups=c-li-ve) under a Creative Commons Attribution 4.0 (CC BY 4.0) licence, with one dataset per hazard domain, year and geography. The R example below uses the [2023 MSOA air pollution dataset](https://data.imago.ac.uk/datasets/pm-2-5-concentration-per-msoa-in-2023-version-0-2) (version 0.2). To run it, download the dataset's GeoPackage file, `PM2.5_MSOA_GPKG_2023.gpkg`, into your working directory. The code reads the file, inspects its columns (`geo_code`, `geo_label`, `year`, `pm2.5_mean`, and the monthly means `pm2.5_mean_01` to `pm2.5_mean_12`), and maps annual mean PM~2.5~ concentration across UK MSOAs. The code is shown for illustration and is not run when this book is built; @fig-pm25 shows the equivalent map.
 
 ```r
 library(sf)
@@ -76,7 +76,8 @@ library(dplyr)
 library(ggplot2)
 
 # 1. Load a released CLiVE hazard-domain dataset (PM2.5, MSOA, 2023)
-clive_pm25 <- st_read("pm25_MSOA_2023.gpkg", quiet = TRUE)
+# Download from https://data.imago.ac.uk/datasets/pm-2-5-concentration-per-msoa-in-2023-version-0-2
+clive_pm25 <- st_read("PM2.5_MSOA_GPKG_2023.gpkg", quiet = TRUE)
 
 # 2. Inspect available columns and values
 names(clive_pm25)
