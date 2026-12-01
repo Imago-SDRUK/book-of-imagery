@@ -32,6 +32,7 @@ book:
     - part: "Data products"
       chapters:
         - chapters/clive.qmd
+        - chapters/exhale-static.qmd
     - part: "Social research and policy application"
     - chapters/references.qmd
 
