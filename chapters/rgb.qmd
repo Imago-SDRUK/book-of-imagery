@@ -100,15 +100,16 @@ For each 10 m pixel, the model estimates the probability that the location conta
 
 Following the aggregation stage in Chapter 3 (@sec-ch3-metric), the 10 m pixel classifications are aggregated to small-area statistical geographies (indexed by `data_zone_code` across LSOAs in England and Wales and Data Zones in Scotland and Northern Ireland) to produce the neighbourhood-level indicators summarised in @tbl-rgb-indicators. The released dataset is distributed in GeoPackage (GPKG) and CSV formats at small-area level.
 
-| Indicator | What it measures | Unit or scale | Dataset field(s) | Spatial resolution and geography | Temporal coverage | Geographic coverage |
-|---|---|---|---|---|---|---|
-| **Total greenspace area** | Vegetated surface area within a neighbourhood. | m² | `greenspace_area` | Derived from 10 m pixels; LSOAs (England & Wales) and Data Zones (Scotland & NI) | Summer 2024 (Jun--Aug composite) | United Kingdom |
-| **Greenspace ratio** | Share of the neighbourhood land area classified as vegetated. | Proportion (0--1) | `greenspace_ratio` | Derived from 10 m pixels; LSOAs (England & Wales) and Data Zones (Scotland & NI) | Summer 2024 (Jun--Aug composite) | United Kingdom |
-| **Greenspace rank** | National relative rank based on descending greenspace ratio. | Rank | `greenspace_rank` | Derived from 10 m pixels; LSOAs (England & Wales) and Data Zones (Scotland & NI) | Summer 2024 (Jun--Aug composite) | United Kingdom |
-| **Data quality indicator** | Estimated share of the neighbourhood with missing or cloud-obscured pixels. | Proportion (0--1) | `nodata_ratio` | Derived from 10 m pixels; LSOAs (England & Wales) and Data Zones (Scotland & NI) | Summer 2024 (Jun--Aug composite) | United Kingdom |
-| **Model prediction confidence** | Mean and standard deviation of classification confidence scores for vegetated and non-vegetated pixels. | Score (0--1) | `confidence_green_mean`, `confidence_green_std`, `confidence_nongreen_mean`, `confidence_nongreen_std` | Derived from 10 m pixels; LSOAs (England & Wales) and Data Zones (Scotland & NI) | Summer 2024 (Jun--Aug composite) | United Kingdom |
+| Indicator | What it measures | Unit or scale | Dataset field(s) |
+|---|---|---|---|
+| **Total greenspace area** | Vegetated surface area within a neighbourhood. | m² | `greenspace_area` |
+| **Greenspace ratio** | Share of the neighbourhood land area classified as vegetated. | Proportion (0--1) | `greenspace_ratio` |
+| **Greenspace rank** | National relative rank based on descending greenspace ratio. | Rank | `greenspace_rank` |
+| **Data quality indicator** | Estimated share of the neighbourhood with missing or cloud-obscured pixels. | Proportion (0--1) | `nodata_ratio` |
+| **Prediction confidence (vegetated)** | Mean and standard deviation of model confidence scores for vegetated pixels. | Score (0--1) | `confidence_green_mean`, `confidence_green_std` |
+| **Prediction confidence (non-vegetated)** | Mean and standard deviation of model confidence scores for non-vegetated pixels. | Score (0--1) | `confidence_nongreen_mean`, `confidence_nongreen_std` |
 
-: Summary of released *RGB Green* indicators. {#tbl-rgb-indicators tbl-colwidths="[15,21,10,20,14,10,10]"}
+: Summary of released *RGB Green* indicators. All indicators are derived from 10 m Sentinel-2 summer 2024 composites (June--August) and aggregated to UK small areas (2021 LSOAs in England & Wales; 2022 Data Zones in Scotland; 2021 Data Zones in Northern Ireland). {#tbl-rgb-indicators tbl-colwidths="[20,30,12,38]"}
 
 ## Uncertainty and limitations
 
