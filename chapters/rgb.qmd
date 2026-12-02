@@ -30,7 +30,7 @@ A frequent source of confusion in environmental research is the difference betwe
 
 This is a **physical land-cover definition**, distinct from **functional or land-use definitions** used by administrative datasets such as OS Greenspace, which record formally designated recreational sites (for example, public parks, play spaces and bowling greens). Because *RGB Green* detects physical vegetation from above, it includes public parks and woodlands alongside private gardens, street trees, roadside verges, allotments, playing fields and agricultural land.
 
-Following Box 3.1 of Chapter 3 (@sec-ch3-meaning), neighbourhood vegetation cover should therefore be interpreted as a measure of **residential exposure to visible vegetation**, rather than public access, recreational quality, safety or actual use. Throughout this chapter, we use *vegetation cover* when referring to what *RGB Green* measures.
+Following Chapter 3 (Box 3.1 and @sec-ch3-meaning), neighbourhood vegetation cover should therefore be interpreted as a measure of **residential exposure to visible vegetation**, rather than public access, recreational quality, safety or actual use. Throughout this chapter, we use *vegetation cover* when referring to what *RGB Green* measures.
 
 ### Spatial and temporal coverage
 
@@ -102,12 +102,12 @@ Following the aggregation stage in Chapter 3 (@sec-ch3-metric), the 10 m pixel c
 
 | Indicator | What it measures | Unit or scale | Dataset field(s) |
 |---|---|---|---|
-| **Total greenspace area** | Vegetated surface area within a neighbourhood. | m² | `greenspace_area` |
-| **Greenspace ratio** | Share of the neighbourhood land area classified as vegetated. | Proportion (0--1) | `greenspace_ratio` |
-| **Greenspace rank** | National relative rank based on descending greenspace ratio. | Rank | `greenspace_rank` |
-| **Data quality indicator** | Estimated share of the neighbourhood with missing or cloud-obscured pixels. | Proportion (0--1) | `nodata_ratio` |
-| **Prediction confidence (vegetated)** | Mean and standard deviation of model confidence scores for vegetated pixels. | Score (0--1) | `confidence_green_mean`, `confidence_green_std` |
-| **Prediction confidence (non-vegetated)** | Mean and standard deviation of model confidence scores for non-vegetated pixels. | Score (0--1) | `confidence_nongreen_mean`, `confidence_nongreen_std` |
+| **Total greenspace area** | Vegetated surface area within a neighbourhood | m² | `greenspace_area` |
+| **Greenspace ratio** | Share of the neighbourhood land area classified as vegetated | Proportion (0--1) | `greenspace_ratio` |
+| **Greenspace rank** | National relative rank based on descending greenspace ratio | Rank | `greenspace_rank` |
+| **Data quality indicator** | Estimated share of the neighbourhood with missing or cloud-obscured pixels | Proportion (0--1) | `nodata_ratio` |
+| **Prediction confidence (vegetated)** | Mean and standard deviation of model confidence scores for vegetated pixels | Score (0--1) | `confidence_green_mean`, `confidence_green_std` |
+| **Prediction confidence (non-vegetated)** | Mean and standard deviation of model confidence scores for non-vegetated pixels | Score (0--1) | `confidence_nongreen_mean`, `confidence_nongreen_std` |
 
 : Summary of released *RGB Green* indicators. All indicators are derived from 10 m Sentinel-2 summer 2024 composites (June--August) and aggregated to UK small areas (2021 LSOAs in England & Wales; 2022 Data Zones in Scotland; 2021 Data Zones in Northern Ireland). {#tbl-rgb-indicators tbl-colwidths="[20,30,12,38]"}
 
