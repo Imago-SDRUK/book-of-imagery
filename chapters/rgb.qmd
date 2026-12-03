@@ -26,7 +26,7 @@ Yet measuring greenspace remains challenging, with few datasets providing consis
 
 A frequent source of confusion in environmental research is the difference between **vegetation cover** and **greenspace**. In this chapter and in the released dataset, *RGB Green* measures **vegetation cover**:
 
-> **Vegetation cover (*RGB Green*):** Vegetated surfaces detectable from satellite imagery at 10 m spatial resolution, irrespective of land use, ownership, accessibility or formal designation.
+> **Vegetation cover (*RGB Green*):** Vegetated surfaces identified from Sentinal-2 satellite imagery at a 10 m spatial resolution, irrespective of land use, ownership, accessibility or formal designation.
 
 This is a **physical land-cover definition**, distinct from **functional or land-use definitions** used by administrative datasets such as OS Greenspace, which record formally designated recreational sites (for example, public parks, play spaces and bowling greens). Because *RGB Green* detects physical vegetation from above, it includes public parks and woodlands alongside private gardens, street trees, roadside verges, allotments, playing fields and agricultural land.
 
