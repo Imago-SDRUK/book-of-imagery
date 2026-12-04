@@ -20,21 +20,24 @@ book:
   repo-url: https://github.com/Imago-SDRUK/book-of-imagery
   repo-branch: main
   repo-actions: [edit, issue]
+  downloads: [pdf]
 
   chapters:
     - index.qmd
-    - chapters/intro.qmd
-    - chapters/image-data.qmd
-    - chapters/clive.qmd
-    - chapters/psf.qmd
-    - chapters/rgb.qmd
-    - chapters/embeddings.qmd
-    # - chapters/synthesis.qmd
-    # - chapters/way-forward.qmd
+    - part: "Foundations"
+      chapters:
+        - chapters/intro.qmd
+        - chapters/image-data.qmd
+        - chapters/chapter3_pixels_to_metrics.qmd
+    - part: "Data products"
+      chapters:
+        - chapters/clive.qmd
+        - chapters/exhale-static.qmd
+        - chapters/embeddings.qmd
+    - part: "Social research and policy application"
     - chapters/references.qmd
 
 bibliography: references.bib
-csl: style/harvard-cite-them-right.csl
 
 format:
   html:
@@ -57,9 +60,17 @@ format:
             anchor?.appendChild(image)
             sidebar?.prepend(anchor)
           });
-        </script>
+        </script> 
+        <script defer src="https://events.imago.ac.uk/script.js" data-website-id="e4bb6d0e-f873-4273-94d1-b7f06bc39620"></script>
   pdf:
     documentclass: scrreprt
+    papersize: a4
+    pdf-engine: xelatex
+    toc: true
+    number-sections: true
+    number-depth: 3
+    colorlinks: true
+    include-in-header: style/pdf-preamble.tex
+    include-before-body: style/pdf-before-body.tex
 
 editor: visual
-
