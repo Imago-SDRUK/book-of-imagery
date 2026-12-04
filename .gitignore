@@ -1,3 +1,6 @@
+# Local data downloaded for worked examples
+/data/
+
 _book/
 .DS_Store
 .Rhistory
