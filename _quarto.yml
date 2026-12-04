@@ -33,6 +33,7 @@ book:
       chapters:
         - chapters/clive.qmd
         - chapters/exhale-static.qmd
+        - chapters/embeddings.qmd
     - part: "Social research and policy application"
     - chapters/references.qmd
 
