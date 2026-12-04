@@ -20,7 +20,7 @@ Climate-related hazards impact places or populations in different ways. Their im
 
 -   **Vulnerability**: the propensity or predisposition to be adversely affected, encompassing sensitivity or susceptibility to harm as well as the capacity to cope and adapt.
 
-![IPCC climate-risk framework illustrating the interaction of hazard, exposure and vulnerability, adapted from @alegria2024towards, and its application within CLiVE.](images/clive-chp/risk-framework-editorial.png){#fig-ipcc_clive width="100%" fig-alt="Diagram showing the interaction of hazard, exposure and vulnerability and the four current CLiVE hazard domains"}
+![IPCC climate-risk framework illustrating the interaction of hazard, exposure and vulnerability, adapted from @alegria2024towards, and its application within CLiVE.](images/clive-chp/risk-framework-editorial.png){#fig-ipcc_clive width="92%" fig-align="center" fig-alt="Diagram showing the interaction of hazard, exposure and vulnerability and the four current CLiVE hazard domains"}
 
 Within this framework, *CLiVE* has so far focused on the hazard component. It measures the physical environmental events and trends, including heat, rainfall, air pollution and flooding, that can cause harm. This hazard layer forms a foundation. It can be combined with data on exposure (who and what is in harm's way) and vulnerability (who is least able to cope or recover), to build a fuller picture of risk.\
 Importantly, these components are not static or independent. Climate-related risk varies across space and over time as hazards change and as patterns of population, infrastructure and social vulnerability evolve. A high level of hazard does not, therefore, translate into the same level of risk everywhere. Two places facing similar flood hazards or outdoor temperatures can experience very different impacts, depending on who lives there, what is built there, and how well-equipped that population and infrastructure are to cope. This dynamic is central to *CLiVE*'s longer-term vision. Rather than treating hazard alone as a proxy for climate risk, *CLiVE* is designed so that hazard indicators can progressively be linked with comparable, co-located indicators of exposure and vulnerability, moving from a hazard-only picture towards a fully integrated understanding of local climate risk.\
@@ -34,7 +34,13 @@ This section sets out which indicators *CLiVE* measures, why they are relevant t
 
 We present all current *CLiVE* indicators available in the latest data release. @tbl-clive-variables lists each indicator by hazard domain, describing what it measures, its unit or scale and the corresponding fields in the released datasets.
 
+We started with a review of the research and relevant UK guidance to decide which features of each hazard would be useful for social scientists and policymakers. That evidence informed what we measure and how we measure it: which periods to compare, what counts as an extreme, and which spatial units make sense when linking hazards to population or health data. The choices matter. A seasonal average and a count of unusually hot days can come from the same observations, but they answer different questions.
+
 The four hazard domains reflect the priority climate and environmental risks identified for the UK. Flooding and heat are among the priority risks to people and the built environment in the UK's official climate risk assessment, and air pollution is regarded as the largest environmental risk to public health [@hmg2022ccra3; @ccc2026welladapted; @commonslibrary2026airquality]. Within each domain, the indicators distinguish typical conditions, departures from historical baselines and extremes. Averages describe the conditions a neighbourhood usually experiences, anomalies against the 1884--1900 baseline capture departures from historical norms, and counts of hot days, cold spells or extreme rainfall days capture short-lived events. *CLiVE* applies fixed thresholds to count hot and cold days and spells. These counts should not be read as Met Office heatwave classifications or UKHSA health alerts [@metoffice_heatwave; @ukhsa_wha_userguide]. Flooding indicators use the flood zones of the national Flood Map for Planning [@ea_floodmap_planning; @nrw_floodmap_planning]. All indicators are delivered for standard UK statistical geographies, so they can be linked directly to census, health and administrative data.
+
+```{=latex}
+\begingroup\small
+```
 
 | Domain | Indicator | What it measures | Unit or scale | Dataset field(s) |
 |---|---|---|---|---|
@@ -49,12 +55,16 @@ The four hazard domains reflect the priority climate and environmental risks ide
 | Precipitation | Annual and seasonal rainfall | Accumulated rainfall over the year or season, averaged across the area. | mm | `rainfall_annual_mm`, `winter_rainfall`, `spring_rainfall`, `summer_rainfall`, `autumn_rainfall` |
 | Precipitation | Annual anomaly | Departure from the historical annual rainfall mean. | mm or baseline standard deviations | `annual_anomaly_abs`, `annual_anomaly_std` |
 | Precipitation | Extreme rainfall days | Days when grid-cell rainfall is at least four standard deviations above its historical daily mean. | Days | `extreme_days_4sd` |
-| Air pollution | Annual and monthly PM₂.₅ | Mean estimated fine-particle concentration over the year or calendar month. | µg/m³ | `pm2.5_mean`; monthly fields `pm2.5_mean_01` to `pm2.5_mean_12` |
+| Air pollution | Annual and monthly PM~2.5~ | Mean estimated fine-particle concentration over the year or calendar month. | µg/m³ | `pm2.5_mean`; monthly fields `pm2.5_mean_01` to `pm2.5_mean_12` |
 | Flooding | Neighbourhood and mapped flood-zone area | Total neighbourhood area, area in Zones 2 and 3 combined, and area in Zone 3 alone. | km² | `total_area_km2`, `flooded_area_km2_FZ2and3`, `flooded_area_km2_FZ3` |
 | Flooding | Mapped flood-zone presence | Whether any part of the neighbourhood intersects mapped Zones 2 or 3. | 1 = yes, 0 = no | `dummy_flooded` |
 | Flooding | Share in mapped flood zones | Proportion of the neighbourhood in mapped Zones 2 or 3. This does not show whether flooding occurred. | Proportion (0--1) | `ratio_flooded_total` |
 
-: Current CLiVE indicators {#tbl-clive-variables tbl-colwidths="[15,18,29,12,26]"}
+: Current CLiVE indicators {#tbl-clive-variables tbl-colwidths="[14,17,23,12,34]"}
+
+```{=latex}
+\endgroup
+```
 
 To compare places or years, use the same indicator, definition and units, and check that the geographic boundaries and coverage are comparable. The maps below illustrate spatial differences for specific years. Use a consistent series to assess change over time, and link the hazard indicators to separate population, asset and vulnerability data to assess who or what may be at risk.
 
@@ -64,33 +74,52 @@ We describe the preparation of the CLiVE data products in @fig-clive-workflow. I
 
 Although gridded sources such as HadUK-Grid provide high-resolution raster data, analysis in their native pixel form is computationally expensive and poorly aligned with social science needs, where climate indicators must typically be associated with administrative geographies rather than individual cells. We therefore convert these environmental inputs into lightweight, geometry-based outputs early in the processing pipeline. For the gridded domains (air temperature, precipitation and air pollution), each indicator is first calculated at the pixel level, then spatially intersected with MSOA and LAD boundaries and aggregated using an area-weighted mean. Flooding indicators are instead derived from vector flood-zone polygons, which are spatially intersected with LSOA and MSOA boundaries to calculate the area, presence and share of mapped flood zones within each neighbourhood. The resulting datasets are indexed by standard ONS area codes (or equivalent), so they can be joined directly to other administrative, survey or census data, either spatially, as a GeoPackage (GPKG), or in tabular form, as a CSV file, without any further geoprocessing.
 
-![Overview of the CLiVE workflow, from environmental data sources and processing steps to harmonised local hazard indicators.](images/clive-chp/hazard-workflow-editorial.png){#fig-clive-workflow width="100%" fig-alt="Workflow from environmental inputs through processing to harmonised local hazard indicators"}
+![Overview of the CLiVE workflow, from environmental data sources and processing steps to harmonised local hazard indicators.](images/clive-chp/hazard-workflow-editorial.png){#fig-clive-workflow width="92%" fig-align="center" fig-alt="Workflow from environmental inputs through processing to harmonised local hazard indicators"}
 
 ## Indicators by hazard domain
 
 This section describes the four environmental hazards covered in the current *CLiVE* release: air temperature, precipitation, air pollution, and flooding. For each domain, we describe the source data, the indicators we derive and how they are computed, and the spatial patterns they reveal. All indicators are harmonised to standard UK statistical geographies matched to each source's spatial resolution (MSOAs and LADs for air temperature, precipitation and air pollution; LSOAs and MSOAs for flooding), so they can be linked directly to other social, health and economic data. For Scotland and Northern Ireland, the MSOA-level files use the equivalent Intermediate Zones and Super Data Zones.
 
-The [Imago data catalogue](https://data.imago.ac.uk/datasets?groups=c-li-ve) lists the CLiVE datasets by domain, year and geography under a Creative Commons Attribution 4.0 (CC BY 4.0) licence. The R example below maps annual mean PM~2.5~ using the [2023 MSOA air pollution GeoPackage, version 0.2.0](https://data.imago.ac.uk/datasets/pm-2-5-concentration-per-msoa-in-2023-version-0-2/resources/01a07bfe-b24f-77ec-a34d-af1cfd39960e). To reproduce it, open that resource page in the Imago catalogue, sign in if prompted, and select **Download: PM2.5_MSOA_GPKG_2023 - 0.2.0**. In your local copy of the book repository, create a `data/` folder at the top level and save the download there as `PM2.5_MSOA_GPKG_2023.gpkg` (remove any leading space in the filename). Run the code from the repository root in an R session with `sf`, `dplyr` and `ggplot2` installed. The `data/` folder is excluded from Git. Quarto displays the code without running it and uses the existing figure (@fig-pm25) for illustration.
+The [Imago data catalogue](https://data.imago.ac.uk/datasets?groups=c-li-ve) lists CLiVE datasets by hazard, year and area, under a Creative Commons Attribution 4.0 (CC BY 4.0) licence. If you only need indicator values for a table or spreadsheet, choose the CSV where it is available. Choose the GeoPackage if you also need the boundaries to make a map.
+
+::: {.callout-tip title="Try it: map fine-particle air pollution"}
+You can see what the map looks like in @fig-pm25 without installing anything. To make your own copy of the map:
+
+1. **Download the data.** Open the [2023 MSOA air pollution download](https://data.imago.ac.uk/datasets/pm-2-5-concentration-per-msoa-in-2023-version-0-2/resources/01a07bfe-b24f-77ec-a34d-af1cfd39960e). Sign in if prompted, then choose **Download: PM2.5_MSOA_GPKG_2023 - 0.2.0**. Save the file anywhere you can find it, such as Downloads.
+2. **Open R.** [R](https://cran.r-project.org/) is a free tool for analysing data. If you already use RStudio, you can use its Console instead. The first time, copy this line into R and press Enter to install the tools for opening the file and drawing the map.
+
+   ```r
+   install.packages(c("sf", "dplyr", "ggplot2"))
+   ```
+
+3. **Copy and run the example below.** When R asks you to choose a file, select the downloaded file ending in `.gpkg`. The example lists the fields and draws a map of average PM~2.5~ in 2023. Grey means no estimate was available.
+
+You don't need to download the book's source files or install any other software to run the example.
+:::
 
 ```r
 library(sf)
 library(dplyr)
 library(ggplot2)
 
-# 1. Load a released CLiVE hazard-domain dataset (PM2.5, MSOA, 2023)
-# Download GeoPackage version 0.2.0 from https://data.imago.ac.uk/datasets/pm-2-5-concentration-per-msoa-in-2023-version-0-2/resources/01a07bfe-b24f-77ec-a34d-af1cfd39960e
-clive_pm25 <- st_read(file.path("data", "PM2.5_MSOA_GPKG_2023.gpkg"), quiet = TRUE)
+# 1. Choose the GeoPackage you downloaded.
+data_file <- file.choose()
+clive_pm25 <- st_read(data_file, quiet = TRUE)
 
-# 2. Inspect available columns and values
+# 2. Look at the field names and values.
 names(clive_pm25)
 glimpse(st_drop_geometry(clive_pm25))
 
-# 3. Map annual mean PM2.5 concentration across UK MSOAs
+# 3. Map average PM2.5 in 2023.
 ggplot(clive_pm25) +
   geom_sf(aes(fill = pm2.5_mean), colour = NA) +
-  scale_fill_viridis_c(option = "rocket", direction = -1, na.value = "grey80") +
+  scale_fill_viridis_c(
+    option = "rocket",
+    direction = -1,
+    na.value = "grey80"
+  ) +
   labs(
-    title = "Mean annual PM2.5 concentration by MSOA, 2023",
+    title = "Mean annual PM2.5 by MSOA, 2023",
     fill = "PM2.5 (µg/m³)",
     caption = "Grey areas have no estimate"
   ) +
@@ -106,6 +135,8 @@ The subsections below build on @tbl-clive-variables, providing more detail on ho
 Air temperature indicators are derived from the HadUK-Grid Gridded Climate Observations dataset, produced by the Met Office Hadley Centre for Climate Science and Services [@metoffice2018haduk; @hollis2019haduk]. HadUK-Grid provides daily and monthly climate observations, interpolated from meteorological stations, at a 1 km by 1 km grid resolution across the UK. The Met Office aggregates the station observations temporally and interpolates them onto the grid before providing the data at daily, monthly, seasonal and yearly aggregations. We use the latest available release (v1.3.1.ceda, published 2025), which covers the period 1836--2024, and draw the most recent ten years, from 2015 to 2024. For daily maximum air temperature, the observation period runs from 9 am UTC on one day to 9 am UTC on the following day [@metoffice_hadukgrid_datasets], and daily values are aggregated to the month, season or year using simple averaging. We selected this dataset as it provides quality-controlled observations at a 1 km spatial resolution for the entire UK over a long period of time, allowing us to detect recent spatial patterns, long-run trends and extreme events.
 
 #### Indicators
+
+The temperature literature and UK guidance helped shape three distinct questions: how warm a place usually is, how far current conditions depart from a historical baseline, and how often unusually hot or cold conditions occur. We use different measures for each so readers can choose the one that fits their question. For example, a high summer average describes typical conditions; the count of hot days describes how often a fixed threshold is reached [@ipcc2018sr15; @metoffice_heatwave; @ukhsa_wha_userguide].
 
 **Annual and seasonal mean temperature**. Average air temperature over the year and in each of the four meteorological seasons, capturing the typical thermal conditions of a neighbourhood.
 
@@ -123,7 +154,7 @@ Air temperature indicators are derived from the HadUK-Grid Gridded Climate Obser
 
 @fig-summer-temp shows the mean daily maximum temperature from June to August 2023 across MSOAs and their equivalents. Values range from below 15°C to around 25°C. Scotland and northern England were generally cooler than southern England, with higher values in London and other cities such as Manchester and Bristol. This comparison shows where typical daytime highs were higher that summer. It does not show the hottest day, temperatures at individual addresses or what people experienced indoors.
 
-![**Mean daily maximum summer temperature across middle layer super output areas, 2023, United Kingdom**. Source: Created by the Data Service for Imagery - Imago using HadUK-Grid data from [The Met Office](https://www.metoffice.gov.uk/research/climate/maps-and-data/data/haduk-grid/haduk-grid).](images/clive-chp/max_tmp_msoa_2023.png){#fig-summer-temp width="100%" fig-alt="Map of mean daily maximum summer air temperature by area"}
+![**Mean daily maximum summer temperature across middle layer super output areas, 2023, United Kingdom**. Source: Created by the Data Service for Imagery - Imago using HadUK-Grid data from [The Met Office](https://www.metoffice.gov.uk/research/climate/maps-and-data/data/haduk-grid/haduk-grid).](images/clive-chp/max_tmp_msoa_2023.png){#fig-summer-temp width="92%" fig-align="center" fig-alt="Map of mean daily maximum summer air temperature by area"}
 
 ### Precipitation
 
@@ -143,7 +174,7 @@ Precipitation indicators are derived from the same HadUK-Grid Gridded Climate Ob
 
 @fig-precip shows total annual precipitation across MSOAs in 2023, measured as the total accumulated rainfall over the year. The map highlights a stark divide between the wet north-west and the drier south-east. The areas receiving the highest rainfall include the western Scottish Highlands, the Lake District and Eryri National Park in Wales. By contrast, the south-east of England records the lowest annual rainfall in the country. The annual totals show where more rain accumulated, not how intense individual downpours were or whether they caused flooding or damage.
 
-![**Total annual rainfall across middle layer super output areas, 2023, United Kingdom**. Source: Created by the Data Service for Imagery - Imago using HadUK-Grid data from [The Met Office](https://www.metoffice.gov.uk/research/climate/maps-and-data/data/haduk-grid/haduk-grid).](images/clive-chp/annual_precip_msoa_2023.png){#fig-precip width="100%" fig-alt="Map of total annual rainfall by area"}
+![**Total annual rainfall across middle layer super output areas, 2023, United Kingdom**. Source: Created by the Data Service for Imagery - Imago using HadUK-Grid data from [The Met Office](https://www.metoffice.gov.uk/research/climate/maps-and-data/data/haduk-grid/haduk-grid).](images/clive-chp/annual_precip_msoa_2023.png){#fig-precip width="92%" fig-align="center" fig-alt="Map of total annual rainfall by area"}
 
 ### Air pollution
 
@@ -161,7 +192,7 @@ The underlying source data are the global PM2.5 product (V6.GL.02.04) at 0.01° 
 
 @fig-pm25 shows the mean annual PM2.5 concentration across MSOAs in 2023. The highest concentrations are in England, concentrated in urban centres including London, Birmingham and Manchester. These area averages support comparisons of outdoor concentrations. They can smooth over roadside peaks and do not estimate indoor concentrations or personal exposure.
 
-![**Mean annual PM~2.5~ concentration across middle layer super output areas, 2023, United Kingdom**. Source: Created by the Data Service for Imagery - Imago using the global PM~2.5~ product (V6.GL.02.04) from @shen2024enhancing.](images/clive-chp/mean_pm25_msoa_2023_white_bg_black_text.png){#fig-pm25 width="100%" fig-alt="Map of mean annual PM2.5 concentration by area"}
+![**Mean annual PM~2.5~ concentration across middle layer super output areas, 2023, United Kingdom**. Source: Created by the Data Service for Imagery - Imago using the global PM~2.5~ product (V6.GL.02.04) from @shen2024enhancing.](images/clive-chp/mean_pm25_msoa_2023_white_bg_black_text.png){#fig-pm25 width="92%" fig-align="center" fig-alt="Map of mean annual PM2.5 concentration by area"}
 
 ### Flooding
 
@@ -185,7 +216,7 @@ For each year, the flood-zone geometries are spatially intersected with LSOA and
 
 @fig-flood shows the proportion of each LSOA area that falls within mapped Flood Zones 2 and 3 in 2025, for England (panel a) and Wales (panel b).
 
-![Proportion of neighbourhood area within mapped Flood Zones 2 and 3 across Lower Layer Super Output Areas (LSOAs), 2025: (a) England; (b) Wales. Maps are not drawn to a common scale. Source: Created by the Data Service for Imagery - Imago using the Flood Map for Planning from the Environment Agency (England) and Natural Resources Wales (Wales).](images/clive-chp/flood-zones-england-wales-editorial.png){#fig-flood width="100%" fig-alt="Two maps of the share of local area in mapped flood zones, England left and Wales right"}
+![Proportion of neighbourhood area within mapped Flood Zones 2 and 3 across Lower Layer Super Output Areas (LSOAs), 2025: (a) England; (b) Wales. Maps are not drawn to a common scale. Source: Created by the Data Service for Imagery - Imago using the Flood Map for Planning from the Environment Agency (England) and Natural Resources Wales (Wales).](images/clive-chp/flood-zones-england-wales-editorial.png){#fig-flood width="92%" fig-align="center" fig-alt="Two maps of the share of local area in mapped flood zones, England left and Wales right"}
 
 #### Limitations
 
