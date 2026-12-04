@@ -164,6 +164,8 @@ Precipitation indicators are derived from the same HadUK-Grid Gridded Climate Ob
 
 #### Indicators
 
+Rainfall research distinguishes how much rain accumulates from how unusual a day’s rainfall is for that location. Some studies use a fixed daily cut-off; CLiVE measures extremes against each location’s historical rainfall instead [@cotterill2021increase]. We therefore report totals for comparing how wet places and seasons are, anomalies for comparing with the past, and counts of locally unusual days that a seasonal total could hide.
+
 **Annual and seasonal rainfall**. Accumulated rainfall over the year and in each of the four meteorological seasons, averaged across the area, capturing how wet a neighbourhood typically is.
 
 **Annual precipitation anomaly**. Departure of annual rainfall from the 1884--1900 baseline, the earliest available period in the record for annual precipitation, capturing long-run change relative to historical conditions [@ipcc2018sr15]. As with temperature, the anomaly is expressed both as an absolute anomaly in millimetres and as a relative anomaly in standard deviations.
@@ -186,6 +188,8 @@ The underlying source data are the global PM2.5 product (V6.GL.02.04) at 0.01° 
 
 #### Indicators
 
+Air pollution research uses estimates from satellites, atmospheric models and ground monitors to describe how outdoor fine-particle concentrations vary across places and over time [@shen2024enhancing]. CLiVE makes those estimates available for standard statistical areas so they can be linked to other data. The annual mean supports comparisons of typical outdoor concentrations across areas, while monthly means show variation within the year that the annual figure can hide.
+
 **Annual and monthly PM2.5**. Mean estimated concentration of fine particulate matter in µg/m³ over the year and in each calendar month, describing typical outdoor concentrations at annual and monthly scales. The gridded estimates are aggregated to MSOAs and LADs using an area-weighted mean.
 
 #### Spatial patterns
@@ -203,6 +207,8 @@ The *CLiVE* flooding indicators are based on the national Flood Map for Planning
 The definitions of Flood Zones 2 and 3 used for England and Wales are closely aligned, allowing the two national sources to be processed within a common harmonisation framework. Flood Zone 2 represents land with a medium probability of flooding. For river flooding, this corresponds to an annual probability between 0.1% and 1% (between a 1-in-1,000 and 1-in-100 annual chance), while for flooding from the sea it corresponds to an annual probability between 0.1% and 0.5% (between a 1-in-1,000 and 1-in-200 annual chance). Flood Zone 3 represents land with a higher probability of flooding, corresponding to an annual probability of 1% or greater (1-in-100 or greater annual chance) for river flooding, or 0.5% or greater (1-in-200 or greater annual chance) for flooding from the sea [@ea_floodmap_planning; @nrw_floodmap_planning].
 
 #### Indicators
+
+National planning guidance distinguishes areas with different probabilities of river and coastal flooding [@ea_floodmap_planning; @nrw_floodmap_planning]. We use those mapped zones to answer three questions at neighbourhood scale: does any part of the area fall within a zone, how much land is within it, and what share of the neighbourhood does that represent? The area and share answer different questions: the same area of mapped hazard can account for quite different shares of two neighbourhoods.
 
 For each year, the flood-zone geometries are spatially intersected with LSOA and MSOA boundaries. Overlapping flood-zone polygons are dissolved before area calculation to avoid double-counting, and the intersected areas are aggregated by geographic area code into annual indicators at both LSOA and MSOA levels. The same workflow and indicators are applied to England and Wales, ensuring methodological consistency and removing the need for end users to undertake repeated spatial overlay and aggregation themselves.
 
