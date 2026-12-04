@@ -35,6 +35,8 @@ book:
         - chapters/exhale-static.qmd
         - chapters/embeddings.qmd
     - part: "Social research and policy application"
+      chapters:
+        - chapters/embeddings-technical-chapter.qmd
     - chapters/references.qmd
 
 bibliography:
