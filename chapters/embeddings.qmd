@@ -1,4 +1,4 @@
-# Embeddings for the Rest of Us
+# EMBED2SOCIAL: Embeddings for the Rest of Us
 
 ## Introduction
 
@@ -78,6 +78,28 @@ In this section, we present the Imago embeddings data product [@imago2026satembe
 [^7]: You can download the data product freely from our catalogue at: [Imago catalogue](https://data.imago.ac.uk/datasets/google-satellite-embedding-v1-small-areas-2017-2024)
 
 You can read all the details behind how we built the data product in the technical report[^8], but here is the intuition. We start with all the pixels that cover the entire UK, 10 metres at a time. For each of those pixels, for every year between 2017 and 2024, we have 64 values that represent each of the 64 dimensions the Google embeddings have. We then take them to our UK small areas polygon layer[^9]. For each polygon, we use all the pixels that fall within it, and compute the mean value of each embedding dimension. The result is a single "mean embedding" with the same 64 dimensions, but referring to the entire polygon that covers each small area. We then repeat this aggregation for every available year. This is what you see when you download our files.
+
+::: {.callout-note icon="false"}
+### Data product at a glance
+
+Imago’s EMBED2SOCIAL dataset provides a yearly satellite-based summary for each small area across the UK from 2017 to 2024. Each summary contains 64 values, produced by averaging Google’s 10-metre AlphaEarth embeddings within the area. You can use them together to compare neighbourhoods or combine them with data such as the Census.
+
+The 64 values capture patterns across satellite observations taken throughout the year. They’re available for Lower-layer Super Output Areas (LSOAs) in England and Wales and equivalent small areas in Scotland and Northern Ireland. Similar embeddings indicate similar patterns in the imagery. They do not necessarily indicate similar land use or levels of deprivation. The individual values do not measure a feature such as tree cover, and the area average cannot tell you where features are located within a neighbourhood.
+
+To find areas that look similar in the imagery, pick a year and compare all 64 values together: a smaller distance between the two summaries means a closer match. For example, you could use this to find candidate comparison neighbourhoods, then check Census or other local data to see whether they are also similar on the characteristics that matter to your study. If you use the values to estimate something specific, such as tree cover, check the estimates against independent measurements before relying on them.
+
+Download the data and technical report from the [Imago catalogue](https://data.imago.ac.uk/datasets/google-satellite-embedding-v1-small-areas-2017-2024).
+:::
+
+@tbl-embed2social-product summarises what the released product contains and how to use it.
+
+| Component | What it represents | How to use it |
+|:------------|:--------------------------------|:--------------------|
+| Small area | UK Census small-area geography | Match the area code and boundary version to those used by the data you want to link. |
+| Year | One summary per area per year, 2017–2024 | Choose the year that matches your comparison or other data. The values do not give separate observations for months or seasons. |
+| Mean embedding | 64 values averaged from 10-metre embeddings within each area; no physical units | Use the 64 values together to compare areas or as inputs to a model. They are not 64 separate indicators. |
+
+: EMBED2SOCIAL data product: geography, time coverage and interpretation. {#tbl-embed2social-product}
 
 [^8]: The technical report is available on the data product's download page. The direct link is: [technical report](https://data.imago.ac.uk/datasets/google-satellite-embedding-v1-small-areas-2017-2024/resources/019f0479-4633-715b-9c31-d317ff9ea40c)
 

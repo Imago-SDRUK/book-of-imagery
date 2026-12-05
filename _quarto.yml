@@ -5,10 +5,10 @@ book:
   title: "Book of Imagery"
   subtitle: "Translating imagery into meaningful social and policy measures"
   reader-mode: true
-  author: "Francisco Rowe, Ron Mahabir, Olly Butters, Batool Almarzouq, Daniel Arribas-Bel, Fang Chen, Jon Elsey, Rachel Franklin, Arturo Guzman Perez, Richard Kingston, Vitaly Kryukov, Shaonlee Patranabis, Martina Pardy, Maria Peppa, Elisabetta Pietrostefani, Emma Radoux, Sarah Rodgers, Behzad Valipour Shokouhi, Paul Watson"
-  date: 12/11/2025
+  author: "Francisco Rowe, Ron Mahabir, Olly Butters, Batool Almarzouq, Daniel Arribas-Bel, Fang Chen, Jon Elsey, Rachel Franklin, Arturo Guzmán Pérez, Vitaly Kryukov, Shaonlee Patranabis, Martina Pardy, Maria Valasia Peppa, Elisabetta Pietrostefani, Emma Radoux, Sarah Rodgers, Behzad Valipour Shokouhi, Carmen Cabrera, Munazza Usmani"
+  date: "2026-12-07"
   publisher: "Imago - Data Service for Imagery"
-  edition: "Version 0.1"
+  edition: "Version 1.1"
 
   page-footer:
     left: |
@@ -34,7 +34,6 @@ book:
         - chapters/clive.qmd
         - chapters/exhale-static.qmd
         - chapters/embeddings.qmd
-    - part: "Social research and policy application"
     - chapters/references.qmd
 
 bibliography:
