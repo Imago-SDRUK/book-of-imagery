@@ -69,17 +69,17 @@ This book reflects the work of many people across the Imago programme and the wi
 
 > **APA (7th edition)**
 
-Rowe, F., Mahabir, R., Butters, O., Almarzouq, B., Arribas-Bel, D., Chen, F., Elsey, J., Franklin, R., Guzmán Pérez, A., Kryukov, V., Patranabis, S., Pardy, M., Peppa, M. V., Pietrostefani, E., Radoux, E., Rodgers, S., Valipour Shokouhi, B., Cabrera, C., & Usmani, M. (2026). *The book of imagery: Translating imagery into meaningful social and policy measures* (Version 1.1). Imago - Data Service for Imagery. <https://doi.org/10.5281/zenodo.24860924>
+Rowe, F., Mahabir, R., Butters, O., Almarzouq, B., Arribas-Bel, D., Chen, F., Elsey, J., Franklin, R., Guzmán Pérez, A., Kryukov, V., Patranabis, S., Pardy, M., Peppa, M. V., Pietrostefani, E., Radoux, E., Valipour Shokouhi, B., Cabrera, C., & Usmani, M. (2026). *The book of imagery: Translating imagery into meaningful social and policy measures* (Version 1.1). Imago - Data Service for Imagery. <https://doi.org/10.5281/zenodo.24860924>
 
 > **Harvard**
 
-Rowe, F., Mahabir, R., Butters, O., Almarzouq, B., Arribas-Bel, D., Chen, F., Elsey, J., Franklin, R., Guzmán Pérez, A., Kryukov, V., Patranabis, S., Pardy, M., Peppa, M. V., Pietrostefani, E., Radoux, E., Rodgers, S., Valipour Shokouhi, B., Cabrera, C. and Usmani, M. (2026) *The Book of Imagery: Translating imagery into meaningful social and policy measures*. Version 1.1. Imago - Data Service for Imagery. <https://doi.org/10.5281/zenodo.24860924>
+Rowe, F., Mahabir, R., Butters, O., Almarzouq, B., Arribas-Bel, D., Chen, F., Elsey, J., Franklin, R., Guzmán Pérez, A., Kryukov, V., Patranabis, S., Pardy, M., Peppa, M. V., Pietrostefani, E., Radoux, E., Valipour Shokouhi, B., Cabrera, C. and Usmani, M. (2026) *The Book of Imagery: Translating imagery into meaningful social and policy measures*. Version 1.1. Imago - Data Service for Imagery. <https://doi.org/10.5281/zenodo.24860924>
 
 > **BibTeX**
 ```
 @book{rowe2026bookofimagery,
   title     = {Book of Imagery: Translating imagery into meaningful social and policy measures},
-  author    = {Rowe, Francisco and Mahabir, Ron and Butters, Olly and Almarzouq, Batool and Arribas-Bel, Daniel and Chen, Fang and Elsey, Jon and Franklin, Rachel and Guzmán Pérez, Arturo and Kryukov, Vitaly and Patranabis, Shaonlee and Pardy, Martina and Peppa, Maria Valasia and Pietrostefani, Elisabetta and Radoux, Emma and Rodgers, Sarah and Valipour Shokouhi, Behzad and Cabrera, Carmen and Usmani, Munazza},
+  author    = {Rowe, Francisco and Mahabir, Ron and Butters, Olly and Almarzouq, Batool and Arribas-Bel, Daniel and Chen, Fang and Elsey, Jon and Franklin, Rachel and Guzmán Pérez, Arturo and Kryukov, Vitaly and Patranabis, Shaonlee and Pardy, Martina and Peppa, Maria Valasia and Pietrostefani, Elisabetta and Radoux, Emma and Valipour Shokouhi, Behzad and Cabrera, Carmen and Usmani, Munazza},
   year      = {2026},
   publisher = {Imago - Data Service for Imagery},
   address   = {United Kingdom},
