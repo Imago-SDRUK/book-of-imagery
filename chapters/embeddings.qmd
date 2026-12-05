@@ -77,7 +77,7 @@ In this section, we present the Imago embeddings data product [@imago2026satembe
 
 [^7]: You can download the data product freely from our catalogue at: [Imago catalogue](https://data.imago.ac.uk/datasets/google-satellite-embedding-v1-small-areas-2017-2024)
 
-You can read all the details behind how we built the data product in the technical report[^8], but here is the intuition. We start with all the pixels that cover the entire UK, 10 metres at a time. For each of those pixels, for every year between 2017 and 2024, we have 64 values that represent each of the 64 dimensions the Google embeddings have. We then take them to our UK small areas polygon layer[^9]. For each polygon, we use all the pixels that fall within it, and compute the mean value of each embedding dimension. The result is a single "mean embedding" with the same 64 dimensions, but referring to the entire polygon that covers each small area. We then repeat this aggregation for every available year. This is what you see when you download our files.
+Here’s how we turn pixel-level embeddings into a single summary for each small area. We start with all the pixels that cover the entire UK, 10 metres at a time. For each of those pixels, for every year between 2017 and 2024, we have 64 values that represent each of the 64 dimensions the Google embeddings have. We then take them to our UK small areas polygon layer[^9]. For each polygon, we use all the pixels that fall within it, and compute the mean value of each embedding dimension. The result is a single "mean embedding" with the same 64 dimensions, but referring to the entire polygon that covers each small area. We then repeat this aggregation for every available year. This is what you see when you download our files.
 
 ::: {.callout-note icon="false"}
 ### Data product at a glance
@@ -88,7 +88,7 @@ The 64 values capture patterns across satellite observations taken throughout th
 
 To find areas that look similar in the imagery, pick a year and compare all 64 values together: a smaller distance between the two summaries means a closer match. For example, you could use this to find candidate comparison neighbourhoods, then check Census or other local data to see whether they are also similar on the characteristics that matter to your study. If you use the values to estimate something specific, such as tree cover, check the estimates against independent measurements before relying on them.
 
-Download the data and technical report from the [Imago catalogue](https://data.imago.ac.uk/datasets/google-satellite-embedding-v1-small-areas-2017-2024).
+The [Imago catalogue](https://data.imago.ac.uk/datasets/google-satellite-embedding-v1-small-areas-2017-2024) lists the fields and provides a separate download for each year.
 :::
 
 @tbl-embed2social-product summarises what the released product contains and how to use it.
@@ -100,8 +100,6 @@ Download the data and technical report from the [Imago catalogue](https://data.i
 | Mean embedding | 64 values averaged from 10-metre embeddings within each area; no physical units | Use the 64 values together to compare areas or as inputs to a model. They are not 64 separate indicators. |
 
 : EMBED2SOCIAL data product: geography, time coverage and interpretation. {#tbl-embed2social-product}
-
-[^8]: The technical report is available on the data product's download page. The direct link is: [technical report](https://data.imago.ac.uk/datasets/google-satellite-embedding-v1-small-areas-2017-2024/resources/019f0479-4633-715b-9c31-d317ff9ea40c)
 
 [^9]: This is simply a repackaging we keep at Imago for consistency of official geographies from the four nations. You can access it from our catalogue at: [Imago catalogue](https://data.imago.ac.uk/datasets/lsoa-boundaries-for-the-united-kingdom-2021)
 
@@ -115,4 +113,4 @@ Alas, everything is not always equal. Because small geographies in the UK are de
 
 ## Conclusion {#sec-embeddings_conclusion}
 
-In this chapter, we have demystified (satellite) embeddings and introduced Imago's data product for small-area embeddings in the UK. To provide enough context so that you can have a better understanding of this technology, we have framed it as an evolution of a much older one, the autoencoder. Autoencoders provide a convenient entry point to understanding many of the advantages of today's state-of-the-art AI. Throughout, we have focused on advances that especially relate to satellite data. This approach hopefully allows you not only to know the definition of an embedding but to really understand what it is, how it works, and why it is very useful. With that at hand, we have discussed why embeddings have become so popular today, what their promise is for social researchers and policymakers, and what the Imago data product contributes above and beyond what was already available out there. To get started, download the small-area data from the [Imago catalogue](https://data.imago.ac.uk/datasets/google-satellite-embedding-v1-small-areas-2017-2024). The [Imago technical report](https://data.imago.ac.uk/datasets/google-satellite-embedding-v1-small-areas-2017-2024/resources/019f0479-4633-715b-9c31-d317ff9ea40c) explains how the area-level values were produced and provides the details needed to interpret the files.
+In this chapter, we have demystified (satellite) embeddings and introduced Imago's data product for small-area embeddings in the UK. To provide enough context so that you can have a better understanding of this technology, we have framed it as an evolution of a much older one, the autoencoder. Autoencoders provide a convenient entry point to understanding many of the advantages of today's state-of-the-art AI. Throughout, we have focused on advances that especially relate to satellite data. This approach hopefully allows you not only to know the definition of an embedding but to really understand what it is, how it works, and why it is very useful. With that at hand, we have discussed why embeddings have become so popular today, what their promise is for social researchers and policymakers, and what the Imago data product contributes above and beyond what was already available out there. To get started, choose a year in the [Imago catalogue](https://data.imago.ac.uk/datasets/google-satellite-embedding-v1-small-areas-2017-2024) and download the small-area file for that year.
