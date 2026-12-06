@@ -1,24 +1,22 @@
 # RGB: Resources in Green and Built Environments {#sec-rgb}
 
-::: {.callout-warning icon="false"}
-The text in this chapter has also been included in the State of Imagery.
-:::
-
 ## Introduction
-
-*RGB* (*Resources in Green and Built Environments*) aims to transform how researchers and policymakers understand, measure and compare green and built environments across the UK. Unlike Chapter 2, where "RGB" refers to the red, green and blue optical bands, throughout this chapter we use *RGB* to refer to the *Resources in Green and Built Environments* data product.
 
 As cities face growing environmental hazards associated with climate change, urban greening has become central to climate adaptation and urban resilience [@gill2007adapting]. The presence of vegetation and the configuration of built environments are also critical determinants of population health, wellbeing and environmental sustainability. Evidence across epidemiology, environmental psychology and urban studies shows that greener neighbourhoods are associated with reduced stress, improved mental health, lower cardiovascular mortality, greater physical activity, and reduced exposure to air pollution and extreme heat [@markevych2017exploring; @twohig-bennett2018; @james2015review; @lafortezza2009benefits; @nguyen2021green]. Longitudinal and national-scale studies in the UK similarly link neighbourhood vegetation to improved mental wellbeing, while revealing persistent socioeconomic inequalities in residential exposure to greenery [@geary2023green; @sarkar2018a; @kim2023]. Understanding the distribution of vegetation and its relationship with the surrounding built environment is therefore essential for identifying environmental inequalities and guiding interventions that support healthier, more resilient and sustainable communities.
 
-Yet measuring greenspace remains challenging, with few datasets providing consistent information at the neighbourhood level across the UK. Existing administrative records often focus on designated greenspaces, such as public parks, rather than capturing the full extent of vegetation within neighbourhoods While satellite imagery can bridge these gaps, raw satellite data require specialist geospatial processing and substantial computational resources to produce neighbourhood-level indicators compatible with demographic, socioeconomic and health data. *RGB* addresses these barriers by transforming Sentinel-2 satellite imagery into accessible, harmonised small-area environmental indicators. Through its initial product, *RGB Green*, RGB provides an open, UK-wide dataset of vegetation cover dataset for 2024 at small-area statistical geographies, enabling researchers and policymakers to integrate environmental measures with wider social, economic and health datasets without the need for specialist satellite image processing.
+RGB Green turns Sentinel-2 imagery into an open, UK-wide dataset of neighbourhood vegetation cover that researchers and policymakers can link to social, economic and health data. Existing administrative records often focus on designated greenspaces, such as public parks, rather than capturing the full extent of vegetation within neighbourhoods. While satellite imagery can bridge these gaps, raw satellite data require specialist geospatial processing and substantial computational resources to produce neighbourhood-level indicators compatible with demographic, socioeconomic and health data. *RGB* (*Resources in Green and Built Environments*) addresses these barriers by transforming Sentinel-2 satellite imagery into accessible, harmonised small-area environmental indicators. RGB Green is the first product in the series and is available for standard small-area boundaries, so users do not have to process satellite images themselves. *RGB* aims to transform how researchers and policymakers understand, measure and compare green and built environments across the UK.
+
+::: {.callout-tip appearance="simple" icon="false"}
+Unlike Chapter 2, where “RGB” refers to the red, green and blue optical bands, throughout this chapter we use *RGB* to refer to the *Resources in Green and Built Environments* data product.
+:::
 
 ### Why RGB and why greenspace first?
 
-**Why satellite imagery?** Conventional administrative datasets (such as Ordnance Survey greenspace layers) focus primarily on formally designated sites (public parks, playing fields, cemeteries and sports facilities) and vary in update frequency or geographical coverage. Household surveys can provide information on perceived access to greenspace or garden availability, but are costly, infrequent and limited by sample size. As highlighted in Box 1.1 of Chapter 1 (@sec-intro_unique), satellite imagery offers frequent and spatially consistent coverage across the entire UK, providing the potential to capture all visible vegetation vegetation irrespective of its ownership, accessibility or formal designation. This includes private gardens, street trees, roadside verges, allotments and informal green patches that administrative registers may not fully capture.
+**Why satellite imagery?** Conventional administrative datasets (such as Ordnance Survey greenspace layers) focus primarily on formally designated sites (public parks, playing fields, cemeteries and sports facilities) and vary in update frequency or geographical coverage. Household surveys can provide information on perceived access to greenspace or garden availability, but are costly, infrequent and limited by sample size. As highlighted in Box 1.1 of Chapter 1 (@sec-intro_unique), satellite imagery offers frequent and spatially consistent coverage across the entire UK, providing the potential to capture all visible vegetation irrespective of its ownership, accessibility or formal designation. This includes private gardens, street trees, roadside verges, allotments and informal green patches that administrative registers may not fully capture.
 
 **Why greenspace first?** Within the broader *RGB* agenda covering both green and built environments, vegetation cover is prioritised as the first release because it is relevant to multiple UK policy domains (public health, urban cooling, biodiversity and environmental justice) and establishes a consistent UK-wide baseline for monitoring environmental change and investigating spatial inequalities in vegetation cover. It also provides a foundation for subsequent RGB products characterising the built environment and its relationship with vegetation.
 
-**What does RGB Green adds over existing products?** Existing products differ in their geographical coverage, definitions of greenspace, thematic focus and readiness for integration with neighbourhood-level data. Administrative and official sources such as *OS Open Greenspace* [@os2024greenspace] and the ONS greenspace access statistics [@ons2020greenspace] cover Great Britain only and focus on designated public sites or one-off access snapshots rather than total vegetation cover. National land-cover products such as the *UKCEH Land Cover Map* [@ukceh2024lcm2023] focus on detailed ecological classes and require additional geospatial processing to derive indicators aligned with small-area geographies. Other global data products, such as *ESA WorldCover* [@zanaga2022worldcover] and *Dynamic World* [@brown2022dynamic], are developed for global application rather than specifically for UK environmental conditions and also require specialist processing to aggregate to UK statistical geographies. *RGB Green* bridges these gaps with an open, UK-wide vegetation cover dataset calibrated on UK reference data and delivered directly at small-area statistical geographies.
+**What does RGB Green add to existing products?** Existing products differ in their geographical coverage, definitions of greenspace, thematic focus and readiness for integration with neighbourhood-level data. Administrative and official sources such as *OS Open Greenspace* [@os2024greenspace] and the ONS greenspace access statistics [@ons2020greenspace] cover Great Britain only and focus on designated public sites or one-off access snapshots rather than total vegetation cover. National land-cover products such as the *UKCEH Land Cover Map* [@ukceh2024lcm2023] focus on detailed ecological classes and require additional geospatial processing to derive indicators aligned with small-area geographies. Other global data products, such as *ESA WorldCover* [@zanaga2022worldcover] and *Dynamic World* [@brown2022dynamic], are developed for global application rather than specifically for UK environmental conditions and also require specialist processing to aggregate to UK statistical geographies. *RGB Green* bridges these gaps with an open, UK-wide vegetation cover dataset calibrated on UK reference data and delivered directly at small-area statistical geographies.
 
 ## What does RGB offer?
 
@@ -30,13 +28,13 @@ A frequent source of confusion in environmental research is the difference betwe
 
 This is a **physical land-cover definition**, distinct from **functional or land-use definitions** used by administrative datasets such as OS Greenspace, which record formally designated recreational sites (for example, public parks, play spaces and bowling greens). Because *RGB Green* identifies vegetation from satellite imagery, it includes public parks and woodlands alongside private gardens, street trees, roadside verges, allotments, playing fields and agricultural land.
 
-Following Chapter 3 (Box 3.1 and @sec-ch3-meaning), neighbourhood vegetation cover should therefore be interpreted as a measure of the physical presence and abundance of vegetation within a neighbourhood, providing a proxy for potential *residential exposure to vegetation*, rather than a direct measure of public access, recreational quality, safety or actual use. It does not necessarily reflect the vegetation visible to residents at street level.Throughout this chapter, we use *vegetation cover* when referring to what *RGB Green* measures.
+Following Chapter 3 (Box 3.1 and @sec-ch3-meaning), neighbourhood vegetation cover should therefore be interpreted as a measure of the physical presence and abundance of vegetation within a neighbourhood, providing a proxy for potential *residential exposure to vegetation*, rather than a direct measure of public access, recreational quality, safety or actual use. It does not necessarily reflect the vegetation visible to residents at street level. Throughout this chapter, we use *vegetation cover* when referring to what *RGB Green* measures.
 
 ### Spatial and temporal coverage
 
 The initial release of *RGB Green* covers **2024** across the **United Kingdom**, derived from 10 m Sentinel-2 imagery spanning urban centres, suburban areas and rural landscapes.
 
-To make the data directly usable alongside social, economic and health datasets, pixel-level classifications are aggregated to produce harmonised indicators at established **small-area statistical geographies** across the UK (further geographies will be made available in future releases):
+To make the data directly usable alongside social, economic and health datasets, pixel-level classifications are aggregated to produce indicators for standard small-area statistical boundaries across the UK:
 
 - **England and Wales:** Lower Layer Super Output Areas (LSOAs, 2021 boundaries)
 - **Scotland:** Data Zones (DZs, 2022 boundaries)
@@ -65,25 +63,29 @@ Consistent, UK-wide, small-area vegetation cover data support a broad range of r
 
 ### Monitoring and evaluation
 
-- **Tracking greening interventions and environmental change:** Once multi-year releases (2025 onwards) are available under a consistent methodology, small-area vegetation cover can support the monitoringof changes associated with urban tree-planting programmes, housing infill, regeneration schemes and local climate adaptation strategies across harmonised boundaries.
+- **Tracking greening interventions and environmental change:** Once multi-year releases (2025 onwards) are available under a consistent methodology, small-area vegetation cover can support the monitoring of changes associated with urban tree-planting programmes, housing infill, regeneration schemes and local climate adaptation strategies across harmonised boundaries.
 
 ## Building RGB Green
 
 Chapter 3 introduces the six-stage **Pixel-to-Metric** framework (Pixel, Feature, Prediction, Metric, Meaning and Evidence; @tbl-pixel-to-metric) and illustrates it with a running greenspace and deprivation example (Box 3.1). *RGB Green* puts that framework into practice. @fig-workflow summarises the pipeline across its three operational stages (input preparation, model processing and output generation), mapped below onto the Pixel-to-Metric chain.
 
-![**Overview of the RGB Green workflow**. *Satellite imagery and labelled greenspace data are combined in a machine learning model to produce an open, UK-wide vegetation cover dataset.*](images/rgb-chp/rgb_workflow.png){#fig-workflow width="75%" fig-alt="Three-stage workflow showing Sentinel-2 satellite imagery and labelled greenspace data entering a supervised machine learning model to produce a UK-wide open vegetation cover dataset."}
+![](images/clipboard-3152751281.png)
+
+***Overview of the RGB Green workflow**. Summer Sentinel-2 imagery and reference maps are used to classify vegetation in valid 10 m pixels. The classifications are summarised within small-area boundaries to produce the RGB Green indicators.*
 
 ### Pixel: Sentinel-2 imagery and cloud-free compositing
 
 Following the imagery preparation stage in Chapter 3 (@sec-ch3-pixel), *RGB Green* uses optical multispectral imagery from the European Space Agency's **Sentinel-2** mission at 10 m spatial resolution. Scenes are collected between **June and August 2024** to capture vegetation during the summer growing season. Scenes with more than 60% cloud cover are excluded, and remaining cloud and cloud-shadow pixels are masked using the Sentinel-2 Level-2A **Scene Classification Layer (SCL)** produced by the Sen2Cor processor [@esa2021sentinel2l2a; @mainknorn2017sen2cor]. The remaining clear observations are combined to create a cloud-free composite mosaic covering the UK.
 
-Because individual satellite images may contain clouds, cloud shadows or other unusable observations, multiple images acquired throughout the summer are combined to produce a single representative image of the UK. For each pixel location, the median reflectance value for each spectral band is calculated from the remaining valid observations. For example, if a location has five cloud-free observations during the summer, the median is the middle value when these observations are ordered from lowest to highest. Using the median reduces the influence of unusually high or low reflectance values associated with temporary changes in surface or atmospheric conditions. Where no valid observation remains after cloud and cloud-shadow masking, the pixel is recorded as missing rather than classified as non-vegetated. The resulting summer composite provides the spectral information used for vegetation classification.
+Because individual satellite images may contain clouds, cloud shadows or other unusable observations, multiple images acquired throughout the summer are combined to produce a single representative image of the UK. For each pixel location, the median reflectance value for each spectral band is calculated from the remaining valid observations. For example, if a location has five cloud-free observations during the summer, the median is the middle value when these observations are ordered from lowest to highest. Using the median reduces the influence of unusually high or low reflectance values associated with temporary changes in surface or atmospheric conditions. Where no valid observation remains after cloud and cloud-shadow masking, the pixel is recorded as missing rather than classified as non-vegetated. The resulting summer composite provides the spectral information used for vegetation classification. Missing pixels do not count as non-vegetated. The greenspace ratio uses only valid pixels, and nodata_ratio shows where coverage is incomplete.
 
 ### Features
 
 #### Spectral signals
 
-Following @sec-ch3-feature, raw reflectance bands are transformed into spectral indices that help distinguish vegetation from built-up, bare-soil and water surfaces. Different surface materials absorb and reflect sunlight differently across the electromagnetic spectrum. These differences provide spectral signals that can be used to distinguish vegetation from other land-cover types. The classification model uses six spectral bands (blue, green, red, near-infrared and two short-wave infrared bands) and 14 derived spectral indices. While individual spectral bands measure surface reflectance at specific wavelengths, spectral indices combine reflectance measurements to emphasise particular surface characteristics, such as vegetation presence, vegetation moisture, exposed soil, built-up surfaces and water. The six spectral bands used in the model are summarised in @tbl-rgb-bands.
+Following @sec-ch3-feature, raw reflectance bands are transformed into spectral indices that help distinguish vegetation from built-up, bare-soil and water surfaces. Different surface materials absorb and reflect sunlight differently across the electromagnetic spectrum. These differences provide spectral signals that can be used to distinguish vegetation from other land-cover types. The workflow uses six spectral bands (blue, green, red, near-infrared and two shortwave infrared bands) to calculate 14 spectral indices. The classification model uses these indices as predictors. While individual spectral bands measure surface reflectance at specific wavelengths, spectral indices combine reflectance measurements to emphasise particular surface characteristics, such as vegetation presence, vegetation moisture, exposed soil, built-up surfaces and water. The six input spectral bands are summarised in @tbl-rgb-bands.
+
+*Input spectral bands used to calculate the RGB Green indices.*
 
 | Spectral band | Sentinel-2 band | Native resolution | Relevance to vegetation classification |
 |------------------|------------------|------------------|-------------------|
@@ -94,8 +96,6 @@ Following @sec-ch3-feature, raw reflectance bands are transformed into spectral 
 | Short-wave infrared 1 (SWIR1) | B11 | 20 m | Sensitive to vegetation moisture and differences between vegetation, soil and built surfaces. |
 | Short-wave infrared 2 (SWIR2) | B12 | 20 m | Provides complementary information on surface moisture and material composition. |
 
-: Spectral bands used in RGB Green.
-
 All spectral bands are aligned to a common 10 m spatial grid during the mosaic preparation stage, prior to calculating the spectral indices. Bands with a native spatial resolution of 20 m are resampled to 10 m using nearest-neighbour resampling, which assigns each new pixel the reflectance value of the closest original pixel. This ensures that spectral measurements from different bands correspond to the same geographical locations while preserving the original reflectance values. However, resampling does not increase the original spatial detail of the 20 m bands.
 
 Two core indices illustrate how these signals work:
@@ -105,6 +105,8 @@ Two core indices illustrate how these signals work:
 - Normalised Difference Built-up Index (NDBI) [@zha2003ndbi] compares short-wave infrared (SWIR) reflectance against near-infrared reflectance. Many built-up surfaces, such as roofs and paved areas, reflect relatively more short-wave infrared than near-infrared light. Vegetation generally exhibits the opposite pattern because of its strong near-infrared reflectance and the absorption of short-wave infrared radiation by water within plant tissues. NDBI therefore provides a complementary signal that helps distinguish vegetation from built-up surfaces, although some bare soils can exhibit similar spectral characteristics.
 
 Beyond NDVI and NDBI, RGB Green incorporates additional spectral indices that capture complementary surface characteristics (@tbl-rgb-indices). Some indices enhance the detection of vegetation in densely vegetated areas, while others reduce the influence of exposed soil or help distinguish vegetation from water and built-up surfaces. Combining these signals allows the model to distinguish between surfaces that may exhibit similar reflectance characteristics in individual spectral bands or indices.
+
+*Spectral indices used in RGB Green and their relevance to vegetation classification. BAEI, kNDVI and IBI use adapted formulations within the RGB Green modelling workflow.*
 
 | Spectral index | Full name | Relevance to vegetation classification |
 |-------------------|-------------------|----------------------------------|
@@ -123,8 +125,6 @@ Beyond NDVI and NDBI, RGB Green incorporates additional spectral indices that ca
 | VARI | Visible Atmospherically Resistant Index | Uses visible spectral bands to provide an additional measure of vegetation greenness. |
 | SVI | Simple Vegetation Index | Uses the ratio of near-infrared to red reflectance as an additional indicator of vegetation presence. |
 
-: Spectral indices used in RGB Green and their relevance to vegetation classification. BAEI, kNDVI and IBI use adapted formulations within the RGB Green modelling workflow.
-
 #### Reference labels
 
 Supervised machine learning requires examples of locations where the surface cover is already known or can be reliably inferred. These examples, referred to as reference labels, allow the model to learn which combinations of spectral signals are associated with vegetation and which are associated with other surface types. In RGB Green, reference labels are constructed using vector datasets obtained from the Planning Data platform, the Department for Environment, Food and Rural Affairs (Defra), Natural England and Ordnance Survey.
@@ -135,6 +135,8 @@ The reference datasets provide information on the geographical location and exte
 - Non-vegetated (class 0): surfaces without vegetation cover, including buildings, paved roads and water bodies. These provide examples of surfaces with spectral characteristics that differ from vegetation.
 
 The reference datasets used to construct these classes are summarised in @tbl-rgb-reference-data.
+
+Reference datasets used to identify candidate vegetated and non-vegetated locations for RGB Green.
 
 | Data source | Dataset or layer | Reference class | Geographical coverage |
 |------------------|------------------|------------------|-------------------|
@@ -156,8 +158,6 @@ The reference datasets used to construct these classes are summarised in @tbl-rg
 | Ordnance Survey | OS OpenMap–Local: Road | Non-vegetated | Great Britain |
 | Natural England | Green and Blue Infrastructure: Blue infrastructure | Non-vegetated | England |
 
-: Reference datasets used to identify candidate vegetated and non-vegetated locations for RGB Green.
-
 All reference datasets are publicly available under the Open Government Licence (OGL), which permits the use, adaptation and redistribution of data, subject to appropriate attribution.
 
 Locations likely to contain vegetation are identified using datasets representing natural, managed and recreational greenspaces. However, these areas may also contain non-vegetated surfaces, such as paved paths, buildings and artificial turf. Locations likely to contain non-vegetated surfaces are identified using datasets representing buildings, transport infrastructure and water bodies. Together, these datasets provide examples of the different surface types that the model needs to distinguish. To construct reference labels, the vector datasets are converted into raster masks that match the 10 m Sentinel-2 spatial grid. This process, known as rasterisation, converts geographical features represented by lines and polygons into a regular grid of pixels. The labels from the different datasets are then combined into a single reference mask. A pixel is labelled as vegetated (class 1) when all available reference labels indicate vegetation. If any dataset identifies the pixel as non-vegetated, it is labelled as non-vegetated (class 0). For example, if a pixel falls within both a public park and a building footprint, it is assigned a non-vegetation label. Giving priority to non-vegetation labels helps reduce the inclusion of buildings, roads and other non-vegetated surfaces within vegetation reference samples. Pixels without reference information remain unlabelled and are excluded from the reference samples.
@@ -178,11 +178,13 @@ A simple way to map vegetation using satellite imagery is to apply a fixed NDVI 
 
 XGBoost is particularly useful for vegetation mapping because different surface types can have similar spectral characteristics. For example, dry grass and exposed soil may have similar NDVI values, making them difficult to distinguish using NDVI alone. XGBoost combines information from the 14 spectral indices described in @tbl-rgb-indices, allowing it to recognise patterns that may not be apparent from individual indices. It can also efficiently process large datasets and includes mechanisms that help reduce the risk of learning patterns specific to the training data rather than those that apply to new locations. These characteristics make XGBoost suitable for mapping vegetation across the UK's diverse landscapes.
 
-For each pixel, the trained model estimates the probability that it contains vegetation, expressed as a value between 0 and 1. Higher values indicate that the model considers vegetation more likely to be present. Using the validation data, a probability threshold of 0.472 is selected to maximise the Intersection over Union (IoU), a measure of how closely the predicted vegetation overlaps with the reference vegetation. Other typical performance metrics can also be used; these are discussed in the next section. Pixels with probabilities equal to or above this threshold are classified as vegetated, while those below it are classified as non-vegetated. The trained model and selected threshold are applied consistently across the UK to classify each 10 m pixel with valid spectral information.
+For each pixel, the trained model returns a vegetation score between 0 and 1. Higher scores indicate stronger model support for vegetation, not a calibrated probability. Using the final model's validation dataset, a score threshold of 0.472 is selected to maximise the Intersection over Union (IoU), a measure of how closely the predicted vegetation overlaps with the reference vegetation. The validation data used to select this threshold are geographically separate from the held-out test data. Other typical performance metrics can also be used; these are discussed in the next section. Pixels with scores equal to or above this threshold are classified as vegetated, while those below it are classified as non-vegetated. The final trained model and selected threshold of 0.472 are applied consistently across the UK to classify each 10 m pixel with valid spectral information and produce the released 2024 RGB Green dataset.
 
 #### Model performance and validation
 
 Model performance is evaluated using five-fold stratified spatial cross-validation. This involves training, validating and testing the model five times, using different geographical areas while ensuring that both urban and rural environments are represented. This approach is particularly appropriate for satellite imagery because neighbouring pixels often have similar characteristics. Keeping geographical areas separate helps avoid overestimating model performance and provides a more realistic assessment of how well the model identifies vegetation in unfamiliar locations. For each fold, predictions are compared with the reference labels using five accuracy measures. The mean value of each measure across the five folds is reported in @tbl-rgb-model-performance.
+
+*Mean classification performance across the five spatial cross-validation folds.*
 
 | Accuracy measure | What does it tell us? | Mean across folds (%) |
 |---------------------|--------------------------|-------------------------:|
@@ -192,66 +194,74 @@ Model performance is evaluated using five-fold stratified spatial cross-validati
 | F1-score (vegetation) | How well does the model balance precision and recall? | 86.16 |
 | Intersection over Union (IoU) (vegetation) | How closely does the predicted vegetation overlap with the reference vegetation? | 75.73 |
 
-: Mean classification performance across the five spatial cross-validation folds.
-
 The model achieves a mean overall accuracy of 85.84% across the five folds. The mean precision of 84.83% and recall of 87.93% indicate that most vegetation predictions agree with the reference labels and that most reference vegetation pixels are successfully identified. The F1-score of 86.16% reflects the balance between precision and recall, while the IoU of 75.73% indicates that approximately three-quarters of the pixels identified as vegetation by either the model or the reference data are identified as vegetation by both. Similar mean F1-scores for vegetation (86.16%) and non-vegetation (85.42%) suggest comparable classification performance for both classes.
 
-These results are based on balanced reference samples containing equal numbers of vegetated and non-vegetated pixels. Since the actual proportions of vegetation and non-vegetation vary geographically, the reported accuracy may not directly reflect classification accuracy across the entire UK.
+These results are based on balanced reference samples containing equal numbers of vegetated and non-vegetated pixels. Since the actual proportions of vegetation and non-vegetation vary geographically, the reported accuracy may not directly reflect classification accuracy across the entire UK. Furthermore, due to the absence of local reference labels, independent assessment in Northern Ireland was limited to visual inspection. The reported percentages therefore describe agreement with reference labels on held-out samples from Great Britain. They do not measure UK-wide accuracy, establish classification accuracy in Northern Ireland, or directly validate the vegetation indicators for individual neighbourhoods.
 
 ### Metric: aggregation to small-area geographies
 
-Following the aggregation stage in Chapter 3 (@sec-ch3-metric), the 10 m pixel classifications are aggregated to small-area statistical geographies (indexed by `data_zone_code` across LSOAs in England and Wales and Data Zones in Scotland and Northern Ireland) to produce the neighbourhood-level indicators summarised in @tbl-rgb-indicators. The released dataset is distributed in GeoPackage (GPKG) and CSV formats at small-area level.
+Following the aggregation stage in Chapter 3 (@sec-ch3-metric), the 10 m pixel classifications are aggregated to small-area statistical geographies (indexed by `data_zone_code` across LSOAs in England and Wales and Data Zones in Scotland and Northern Ireland) to produce the neighbourhood-level indicators summarised in @tbl-rgb-indicators.. The greenspace ratio is calculated by dividing the number of vegetated pixels by the total number of valid pixels within each geographical area. Water bodies are treated as non-vegetated (class 0) and are therefore included in the total number of valid pixels. Missing pixels are excluded from this calculation, and their proportion is reported separately through the `nodata_ratio` indicator. The released dataset is distributed in GeoPackage (GPKG) and CSV formats at small-area level.
+
+*Summary of released RGB Green indicators. All indicators are derived from 10 m Sentinel-2 summer 2024 composites (June–August) and aggregated to UK small areas (2021 LSOAs in England & Wales; 2022 Data Zones in Scotland; 2021 Data Zones in Northern Ireland).*
 
 | Indicator | What it measures | Unit or scale | Dataset field(s) |
 |------------------|------------------|------------------|------------------|
 | **Total greenspace area** | Vegetated surface area within a neighbourhood | m² | `greenspace_area` |
-| **Greenspace ratio** | Share of the neighbourhood land area classified as vegetated | Proportion (0--1) | `greenspace_ratio` |
-| **Greenspace rank** | National relative rank based on descending greenspace ratio | Rank | `greenspace_rank` |
-| **Data quality indicator** | Estimated share of the neighbourhood with missing or cloud-obscured pixels | Proportion (0--1) | `nodata_ratio` |
+| **Greenspace ratio** | Share of valid pixels |  |  |
+| in the neighbourhood classified as vegetated | Proportion (0--1) | `greenspace_ratio` |  |
+| **Greenspace rank** | Rank by greenspace |  |  |
+| ratio, with 1 indicating the highest ratio | Rank | `greenspace_rank` |  |
+| **Data quality indicator** | Share of |  |  |
+| neighbourhood pixels without a valid observation | Proportion (0--1) | `nodata_ratio` |  |
 | **Prediction confidence (vegetated)** | Mean and standard deviation of model confidence scores for vegetated pixels | Score (0--1) | `confidence_green_mean`, `confidence_green_std` |
 | **Prediction confidence (non-vegetated)** | Mean and standard deviation of model confidence scores for non-vegetated pixels | Score (0--1) | `confidence_nongreen_mean`, `confidence_nongreen_std` |
 
-: Summary of released *RGB Green* indicators. All indicators are derived from 10 m Sentinel-2 summer 2024 composites (June--August) and aggregated to UK small areas (2021 LSOAs in England & Wales; 2022 Data Zones in Scotland; 2021 Data Zones in Northern Ireland).
-
-## Uncertainty and limitations
-
-As noted in Chapter 3 (@sec-ch3-validation), every step from satellite pixels to neighbourhood indicators introduces uncertainty. Users of *RGB Green* should bear five key limitations in mind:
-
-- **Cloud cover:** Optical Sentinel-2 imagery cannot see through clouds, so persistently cloudy regions (especially Scotland and western uplands) rely on fewer clear summer scenes and may contain local gaps.
-- **Reference labels and national differences:** Training labels may be outdated where land cover changed before 2024, and label sources differ across nations (OS Greenspace covers Great Britain; Natural England covers England only).
-- **Mixed pixels and classification errors at 10 m:** Where vegetation borders built surfaces, 10 m pixels can produce false positives (such as tree canopies overhanging roads) and false negatives (missing small terraced gardens or street trees).
-- **Summer-only imagery:** June to August composites miss seasonal variation and classify active summer crops and pasture as vegetation alongside urban greenery.
-- **Cover is not access or quality:** Because *RGB Green* measures physical vegetation cover rather than functional greenspace, private gardens, verges and farmland count alongside public parks; studies of park access, quality or use should combine it with functional datasets such as *OS Open Greenspace*.
-
-## Accessing and using the data {#sec-rgb-access}
-
-The *RGB Green* dataset (Version 1.0.0) is openly available for download from the [Imago Data Catalogue](https://data.imago.ac.uk/datasets/greenspace-indicators-per-lsoa-in-2024). Because the dataset is indexed by standard UK small-area statistical codes (`data_zone_code`), users can link neighbourhood vegetation cover directly with census, deprivation, health and environmental datasets, including the [CLiVE chapter](clive.qmd) and EXHALE (@sec-exhale-static), within standard R or Python workflows without undertaking satellite image processing.
-
-The R example below loads the 2024 *RGB Green* GeoPackage (`greenspace_lsoa.gpkg`), inspects its columns and missing-data coverage (`nodata_ratio`), and maps `greenspace_ratio` across UK small areas:
+::: {.callout-tip appearance="simple" icon="false"}
+Try it: map neighbourhood vegetation cover. Download GPKG-greenspace-indicators from the Imago Data Catalogue if you want to make a map. If you only need the table, choose CSV-greenspace-indicators. To run the example on your computer, open R and install the sf, dplyr and ggplot2 packages if you do not already have them. When R opens a file window, select the downloaded GeoPackage. The map shows the share of valid pixels classified as vegetation; grey indicates no estimate, not low vegetation cover.
+:::
 
 ``` r
 library(sf)
 library(dplyr)
 library(ggplot2)
 
-# 1. Load the released RGB Green dataset (2024)
-rgb_green <- st_read("greenspace_lsoa.gpkg", quiet = TRUE)
-
-# 2. Inspect available columns and check missing/cloud-obscured pixel coverage
-names(rgb_green)
+rgb_green <- st_read(file.choose(), quiet = TRUE)
 glimpse(st_drop_geometry(rgb_green))
 summary(rgb_green$nodata_ratio)
 
-# 3. Map vegetation cover share across UK small areas
 ggplot(rgb_green) +
   geom_sf(aes(fill = greenspace_ratio), colour = NA) +
-  scale_fill_viridis_c(option = "viridis", limits = c(0, 1)) +
+  scale_fill_viridis_c(limits = c(0, 1), na.value = "grey75") +
   labs(
-    title = "Neighbourhood vegetation cover share across UK small areas, 2024",
-    fill = "Greenspace\nratio"
+    title = "Neighbourhood vegetation cover, UK, 2024",
+    fill = "Share of valid pixels",
+    caption = "Grey: no estimate"
   ) +
   theme_void()
 ```
+
+![](images/clipboard-111009557.png)
+
+*Neighbourhood vegetation cover across the UK in 2024, derived from the released RGB Green dataset. Yellow indicates higher vegetation cover, purple indicates lower vegetation cover, and grey indicates areas with no estimate.*
+
+The map illustrates geographical variations in neighbourhood vegetation cover across the UK. Rural areas generally have higher vegetation cover, while major urban centres exhibit lower values. Grey areas indicate missing estimates rather than an absence of vegetation.
+
+## Uncertainty and limitations
+
+As noted in Chapter 3 (@sec-ch3-validation), every step from satellite pixels to neighbourhood indicators introduces uncertainty. Users of *RGB Green* should bear five key limitations in mind:
+
+- **Cloud cover:** Optical Sentinel-2 imagery cannot see through clouds, so persistently cloudy regions (especially Scotland and western uplands) rely on fewer clear summer scenes and may contain local gaps.
+- **Reference labels and national differences:** Training labels may be outdated where land cover changed before 2024, and label sources differ across nations (OS Greenspace covers Great Britain; Natural England covers England only). Although visual checks were undertaken for Northern Ireland, classification accuracy has not been independently assessed using quantitative measures. Differences in vegetation types, environmental conditions and built surfaces may affect model performance, and users should interpret estimates for Northern Ireland with this limitation in mind.
+- **Mixed pixels and classification errors at 10 m:** A 10 m pixel can contain several surfaces, so the classification may miss small gardens or street trees. A tree crown over a road can legitimately count as vegetation seen from above; the indicator does not tell us how the ground underneath is used.
+- **Summer-only imagery:** June to August composites miss seasonal variation and classify active summer crops and pasture as vegetation alongside urban greenery.
+- **Cover is not access or quality:** Because *RGB Green* measures physical vegetation cover rather than functional greenspace, private gardens, verges and farmland count alongside public parks; studies of park access, quality or use should combine it with functional datasets such as *OS Open Greenspace*. The confidence fields
+  summarise how strongly the model supports its own classifications. They are not
+  independent measures of accuracy or uncertainty intervals for the neighbourhood
+  indicators.
+
+## Accessing and using the data
+
+The RGB Green dataset (Version 1.0.0) is openly available for download from the Imago Data Catalogue. Because the dataset is indexed by standard UK small-area statistical codes (data_zone_code), users can link neighbourhood vegetation cover directly with census, deprivation, health and environmental datasets, including the CLiVE chapter and EXHALE (the EXHALE Static chapter), within standard R or Python workflows without undertaking satellite image processing.
 
 **References**
 
