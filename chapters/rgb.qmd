@@ -88,7 +88,7 @@ Following @sec-ch3-feature, raw reflectance bands are transformed into spectral 
 *Input spectral bands used to calculate the RGB Green indices.*
 
 | Spectral band | Sentinel-2 band | Native resolution | Relevance to vegetation classification |
-|------------------|------------------|------------------|-------------------|
+|----|----|----|----|
 | Blue | B2 | 10 m | Helps distinguish surface materials and supports vegetation indices that account for atmospheric effects. |
 | Green | B3 | 10 m | Captures visible green light reflected by vegetation. |
 | Red | B4 | 10 m | Captures the strong absorption of red light by chlorophyll during photosynthesis. |
@@ -109,7 +109,7 @@ Beyond NDVI and NDBI, RGB Green incorporates additional spectral indices that ca
 *Spectral indices used in RGB Green and their relevance to vegetation classification. BAEI, kNDVI and IBI use adapted formulations within the RGB Green modelling workflow.*
 
 | Spectral index | Full name | Relevance to vegetation classification |
-|-------------------|-------------------|----------------------------------|
+|----|----|----|
 | NDVI | Normalised Difference Vegetation Index | Contrasts red absorption with near-infrared reflectance to identify vegetation. |
 | EVI | Enhanced Vegetation Index | Enhances sensitivity to vegetation in densely vegetated areas while reducing atmospheric and background influences. |
 | GNDVI | Green Normalised Difference Vegetation Index | Uses green and near-infrared reflectance to capture variation associated with vegetation chlorophyll content. |
@@ -139,7 +139,7 @@ The reference datasets used to construct these classes are summarised in @tbl-rg
 Reference datasets used to identify candidate vegetated and non-vegetated locations for RGB Green.
 
 | Data source | Dataset or layer | Reference class | Geographical coverage |
-|------------------|------------------|------------------|-------------------|
+|----|----|----|----|
 | Planning Data | Ancient woodland | Vegetated | England |
 | Planning Data | Historic parks and gardens | Vegetated | England |
 | Planning Data | Local nature reserve | Vegetated | England |
@@ -187,7 +187,7 @@ Model performance is evaluated using five-fold stratified spatial cross-validati
 *Mean classification performance across the five spatial cross-validation folds.*
 
 | Accuracy measure | What does it tell us? | Mean across folds (%) |
-|---------------------|--------------------------|-------------------------:|
+|----|----|---:|
 | Overall accuracy | What proportion of all test pixels is correctly classified? | 85.84 |
 | Precision (vegetation) | What proportion of pixels classified as vegetation is labelled as vegetation in the reference data? | 84.83 |
 | Recall (vegetation) | What proportion of reference vegetation pixels is successfully identified? | 87.93 |
@@ -200,19 +200,20 @@ These results are based on balanced reference samples containing equal numbers o
 
 ### Metric: aggregation to small-area geographies
 
-Following the aggregation stage in Chapter 3 (@sec-ch3-metric), the 10 m pixel classifications are aggregated to small-area statistical geographies (indexed by `data_zone_code` across LSOAs in England and Wales and Data Zones in Scotland and Northern Ireland) to produce the neighbourhood-level indicators summarised in @tbl-rgb-indicators.. The greenspace ratio is calculated by dividing the number of vegetated pixels by the total number of valid pixels within each geographical area. Water bodies are treated as non-vegetated (class 0) and are therefore included in the total number of valid pixels. Missing pixels are excluded from this calculation, and their proportion is reported separately through the `nodata_ratio` indicator. The released dataset is distributed in GeoPackage (GPKG) and CSV formats at small-area level.
+Following the aggregation stage in Chapter 3 (@sec-ch3-metric), the 10 m pixel classifications are aggregated to small-area statistical geographies (indexed by `data_zone_code` across LSOAs in England and Wales and Data Zones in Scotland and Northern Ireland) to produce the neighbourhood-level indicators summarised in @tbl-rgb-indicators.Each pixel that falls within or touches the boundary of a geographical area is included in full. This means that a pixel crossing a shared boundary contributes to both neighbouring areas, rather than being divided according to the proportion falling within each area. Pixel counts are summed across the 20 × 20 km British National Grid tiles that each geographical area spans.
+
+The greenspace ratio is calculated by dividing the number of vegetated pixels by the total number of valid pixels within each geographical area. A pixel is considered valid if it has a cloud-free prediction or is identified as water. During post-processing, water pixels are assigned to the non-vegetated class (class 0), even where no cloud-free observation exists. Water is identified using OS OpenMap Local water features, OSNI lake boundaries for Northern Ireland and coastal boundaries representing the Mean High Water landmass. Water pixels are included when calculating the greenspace ratio but excluded from the confidence statistics because their classification is determined by the water mask rather than the model. Pixels with neither a cloud-free prediction nor water cover are treated as missing, and their proportion is reported through the `nodata_ratio` indicator.
+
+Where a geographical area contains no valid pixels, all vegetation and confidence indicators are left blank, while `nodata_ratio` is set to 1. Where valid pixels exist but none is classified as vegetated, the greenspace area and ratio are set to 0, and the vegetation confidence fields are left blank. Similarly, non-vegetation confidence fields are left blank where no valid model scores are available for non-vegetated pixels. This includes areas where water constitutes the only valid pixels. The released dataset is distributed in GeoPackage (GPKG) and CSV formats at small-area level.
 
 *Summary of released RGB Green indicators. All indicators are derived from 10 m Sentinel-2 summer 2024 composites (June–August) and aggregated to UK small areas (2021 LSOAs in England & Wales; 2022 Data Zones in Scotland; 2021 Data Zones in Northern Ireland).*
 
 | Indicator | What it measures | Unit or scale | Dataset field(s) |
-|------------------|------------------|------------------|------------------|
+|----|----|----|----|
 | **Total greenspace area** | Vegetated surface area within a neighbourhood | m² | `greenspace_area` |
-| **Greenspace ratio** | Share of valid pixels |  |  |
-| in the neighbourhood classified as vegetated | Proportion (0--1) | `greenspace_ratio` |  |
-| **Greenspace rank** | Rank by greenspace |  |  |
-| ratio, with 1 indicating the highest ratio | Rank | `greenspace_rank` |  |
-| **Data quality indicator** | Share of |  |  |
-| neighbourhood pixels without a valid observation | Proportion (0--1) | `nodata_ratio` |  |
+| **Greenspace ratio** | Share of valid pixels in the neighbourhood classified as vegetated | Proportion (0--1) | `greenspace_ratio` |
+| **Greenspace rank** | Rank by greenspace ratio, with 1 indicating the highest ratio | Rank | `greenspace_rank` |
+| **Data quality indicator** | Share of neighbourhood pixels without a valid vegetation or non-vegetation classification | Proportion (0--1) | `nodata_ratio` |
 | **Prediction confidence (vegetated)** | Mean and standard deviation of model confidence scores for vegetated pixels | Score (0--1) | `confidence_green_mean`, `confidence_green_std` |
 | **Prediction confidence (non-vegetated)** | Mean and standard deviation of model confidence scores for non-vegetated pixels | Score (0--1) | `confidence_nongreen_mean`, `confidence_nongreen_std` |
 
@@ -254,10 +255,7 @@ As noted in Chapter 3 (@sec-ch3-validation), every step from satellite pixels to
 - **Reference labels and national differences:** Training labels may be outdated where land cover changed before 2024, and label sources differ across nations (OS Greenspace covers Great Britain; Natural England covers England only). Although visual checks were undertaken for Northern Ireland, classification accuracy has not been independently assessed using quantitative measures. Differences in vegetation types, environmental conditions and built surfaces may affect model performance, and users should interpret estimates for Northern Ireland with this limitation in mind.
 - **Mixed pixels and classification errors at 10 m:** A 10 m pixel can contain several surfaces, so the classification may miss small gardens or street trees. A tree crown over a road can legitimately count as vegetation seen from above; the indicator does not tell us how the ground underneath is used.
 - **Summer-only imagery:** June to August composites miss seasonal variation and classify active summer crops and pasture as vegetation alongside urban greenery.
-- **Cover is not access or quality:** Because *RGB Green* measures physical vegetation cover rather than functional greenspace, private gardens, verges and farmland count alongside public parks; studies of park access, quality or use should combine it with functional datasets such as *OS Open Greenspace*. The confidence fields
-  summarise how strongly the model supports its own classifications. They are not
-  independent measures of accuracy or uncertainty intervals for the neighbourhood
-  indicators.
+- **Cover is not access or quality:** Because *RGB Green* measures physical vegetation cover rather than functional greenspace, private gardens, verges and farmland count alongside public parks; studies of park access, quality or use should combine it with functional datasets such as *OS Open Greenspace*. The confidence fields summarise how strongly the model supports its own classifications. They are not independent measures of accuracy or uncertainty intervals for the neighbourhood indicators.
 
 ## Accessing and using the data
 
