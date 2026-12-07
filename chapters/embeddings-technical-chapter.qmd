@@ -11,11 +11,11 @@ jupyter: python3
 
 ------------------------------------------------------------------------
 
-## 1. Motivation and Context
+## Motivation and Context
 
 Satellite imagery offers a powerful way to observe how places change and differ across cities and regions. It can capture information about buildings, roads, vegetation, water, and other features of the environment. However, turning these images into information that can easily be used for research or policy analysis has traditionally been difficult and time-consuming. Conventional approaches often require researchers to create new image-derived variables for each study, such as measures of vegetation (e.g., normalised difference vegetation index), land-cover, or landscape characteristics. These variables are usually developed for a specific purpose and may not be suitable for other types of analysis. Consequently, preparing satellite imagery for analysis often requires specialist knowledge, considerable preparation time, and substantial computing resources.
 
-The embedding data product aims to make this process much easier. It provides pre-computed satellite image embeddings for small-area statistical geographies across England, Wales, Scotland, and Northern Ireland for 2024. In England and Wales, the embeddings are provided at the Lower-layer Super Output Area (LSOA) level, with equivalent statistical units used in Scotland (i.e., Data Zones) and Northern Ireland (i.e., Super Output Areas). An embedding can be thought of as a numerical fingerprint of a place. Rather than storing the satellite image itself, it summarises the visual characteristics of an area into a compact set of numbers that can be analysed. Each area is represented using a compact description of its surrounding environment. These embeddings are designed to act as a flexible, general-purpose representation of place that can support many different kinds of analysis.
+The embedding data product aims to make this process much easier. It provides pre-computed satellite image embeddings for small-area statistical geographies across England, Wales, Scotland, and Northern Ireland for 2024. The [Embeddings for the Rest of Us](embeddings.qmd) introduces the concept of satellite embeddings, explains their underlying principles and potential values for social research and policy. Building on the this introduction, the present chapter focuses on the technical aspects of the data product and demonstrates how the embeddings can be accessed, explored, and used in practical anlytical workflows. Specifically, in England and Wales, the embeddings are provided at the Lower-layer Super Output Area (LSOA) level, with equivalent statistical units used in Scotland (i.e., Data Zones) and Northern Ireland (i.e., Super Output Areas). An embedding can be thought of as a numerical fingerprint of a place. Rather than storing the satellite image itself, it summarises the visual characteristics of an area into a compact set of numbers that can be analysed. Each area is represented using a compact description of its surrounding environment. These embeddings are designed to act as a flexible, general-purpose representation of place that can support many different kinds of analysis.
 
 To illustrate the value of the dataset, this chapter demonstrates two ways these embeddings can be used:
 
@@ -25,19 +25,17 @@ To illustrate the value of the dataset, this chapter demonstrates two ways these
 
 A key advantage of the embedding data product is its reusability. Instead of creating new image-derived variables for every study, the same embedding representation can support a wide range of applications. Designed to complement and enhance existing data sources rather than replace them, embeddings provide an additional layer of information about the characteristics of places that may not be fully captured by conventional datasets. This makes spatial analysis more efficient, scalable, and accessible to researchers and policymakers without specialist expertise in remote sensing or machine learning. As a result, satellite imagery can be more readily integrated into a wide range of research and policy applications, helping researchers and policymakers better understand patterns of inequality, urban change, environmental conditions, and other characteristics of places.
 
-## 2. About the Embedding Data Product
+## About the Embedding Data Product
 
-The embedding data product provides annual satellite image embeddings for small-area statistical geographies across England, Wales, Scotland, and Northern Ireland. Each area is represented by a set of 64 embedding variables (i.e., A00_mean, A01_mean, ..., A63_mean) that together provide a numerical description of its visual characteristics. These representations can be integrated with existing datasets to support research, policy analysis, and evidence-based decision making. Potentional applications include understanding spatial enequalities, identifying areas with similar environmental and build characteristics, and informing placed-based policy and planning decision. Further information on the embedding data product, including the dataset structure, variables, formats, processing methodology, quality assurance, and validation procedures, is provided in Chapter X and the accompanying technical report \[HREF\]. The remainder of this chapter focuses on demonstrating how the embedding data product can be used for research and policy applications.
+The embedding data product provides annual satellite image embeddings for small-area statistical geographies across England, Wales, Scotland, and Northern Ireland. Each area is represented by a set of 64 embedding variables (i.e., A00_mean, A01_mean, ..., A63_mean) that together provide a numerical description of its visual characteristics. These representations can be integrated with existing datasets to support research, policy analysis, and evidence-based decision making. Potentional applications include understanding spatial enequalities, identifying areas with similar environmental and build characteristics, and informing placed-based policy and planning decision. Further information on the embedding data product, including the dataset structure, variables, formats, processing methodology, quality assurance, and validation procedures, is provided in Chapter X. The remainder of this chapter focuses on demonstrating how the embedding data product can be used for research and policy applications.
 
-## 3. Loading and Exploring the Embedding Dataset
+## Loading and Exploring the Embedding Dataset
 
 This section introduces the practical steps for loading and preparing the embedding dataset. Using London, UK, as an example, we demonstrate how to import the required libraries, load the geospatial dataset, inspect its structure, and prepare the data for subsequent analysis.
 
-### 3.1. Import Libraries
+### Import Libraries
 
-The examples presented in this chapter use a range of Python libraries to support data handling, spatial analysis, visualisation, and machine learning. These libraries provide the core functionality needed to load the embedding dataset, manipulate spatial data, identify spatial patterns, and perform predictive analyses. In addition to widely used Python packages, a small collection of custom helper `utils.embed_functions` is used to simplify common analytical tasks and support workflows presented in the following parts. The following code imports the libraries and helper functions required for the analysis.
-
-Further details of the custom helper functions are provided in the accompanying `utils.embed_ functions.py` file.
+The examples presented in this chapter use a range of Python libraries to support data handling, spatial analysis, visualisation, and machine learning. These libraries provide the core functionality needed to load the embedding dataset, manipulate spatial data, identify spatial patterns, and perform predictive analyses. In addition to standard Python packages, this chapter uses a small collection of custom helper functions defined in the `utils.embed_functions` module. These functions support more complex and resusable tasks, including filtering and selecting embedding variables, performing clustering, identifying similar areas, creating static and interactive maps, and conducting predictive modelling. These functions are used throughout the chapter to support the workflows demonstrated in the following sections. Readers who wish to produce the examples are encouraged to download or clone the Book of Imagery repository. This provides access to the helper module and the datasets used in the examples. The original dirctory structure should be retained so that Python can locate the utils module and the example datasets. The examples should be run in a Python environemnt with the required dependencies installed. Once the repository is avilable locally, the required libraries and custom helper functions can be imported as follows: 
 
 ```{python}
 
@@ -70,7 +68,7 @@ from utils.embed_functions import (
 
 ```
 
-### 3.2. Load data
+### Load data
 
 The embedding dataset is first loaded into the Python environment to make it available for the analysis presented in this chapter. In this example, the dataset is provided in GeoJSON format, which stores both the embedding variables and their associated geographic boundaries. We use GeoPandas to load the dataset, allowing the embedding information to be analysed alongside its spatial context.
 
@@ -78,38 +76,61 @@ The embedding dataset is first loaded into the Python environment to make it ava
 gdf = gpd.read_file('datasets/uk_lsoa_london_embeds_2024.geojson')
 ```
 
-### 3.3. Inspect the Data
+### Inspect the Data
 
-Once the dataset has been loaded, it is good practice to inspect its structure before beginning the analysis. Displaying the first few records provides a quick overview of the available variables and helps confirm that the data has been imported correctly. The following command displays the first few records.
+Once the dataset has been loaded, it is good practice to inspect its structure before beginning the analysis. Displaying the first few records provides a quick overview of the available variables and helps confirm that the data has been imported correctly. The following command displays selected columns to provide a compact overview.
 
 ```{python}
 #| colab: {base_uri: https://localhost:8080/, height: 508}
-gdf.head()
+display_cols = [
+    "fid",
+    "data_zone_code",
+    "country",
+    "LSOA21CD",
+    "LSOA21NM",
+    "A00_mean",
+    "A01_mean",
+    "A02_mean",
+    "population"
+]
+
+gdf[display_cols].head()
 ```
 
-Each row represents a small-area statistical geography (an LSOA in this example). Alongside geographic identifiers and geometry, the dataset contains 64 embedding variables (**A00_mean** to **A63_mean**), which collectively provide a numerical representation of the visual characteristics of each area.
+Each row represents a small-area statistical geography (an LSOA in this example). The displayed columns illustrate the main types of information included in the dataset. Alongside geographic identifiers and geometry, the dataset contains 64 embedding variables (**A00_mean** to **A63_mean**), which collectively provide a numerical representation of the visual characteristics of each area. Population information provides the population associated with each small area. Some geography-specific fields contain NaN values. This is expected when a field does not apply to a particular statastical geography. For example, the London records shown above are identified using LSOA identifiers, so Scotland-specific Data Zone fields are not applicable and therefore appear as NaN. These values should not automatically be interpreted as missing embedding data or errors in the dataset.
 
-### 3.4. Prepare the Data for Analysis
+### Prepare the Data for Analysis
 
 The dataset contains variables that are not required for the analysis presented in this chapter. To simplify subsequent analysis, the dataset is filtered to retain only the key variables, the 64 embedding variables, and the geometry. This removes unnecessary information while preserving everything needed for both statistical analysis and spatial visualisation.
 
 ```{python}
 # Filter dataset to retain only relevant variables
-gdf = filter_table(gdf)
+
+id_cols = ["data_zone_code", "country", "LSOA21CD", "LSOA21NM"]
+embedding_cols = [col for col in gdf.columns if col.endswith("_mean")]
+
+cols = [col for col in id_cols if col in gdf.columns] + embedding_cols
+
+if "geometry" in gdf.columns:
+    cols.append("geometry")
+
+gdf = gdf[cols]
 
 # Preview the filtered dataset
 gdf.head()
 ```
 
-## 4. Use case 1: Identifying Similar Places
+## Use case 1: Identifying Similar Places
 
-### 4.1. Why Semantic Similarity Matters
+This use case demonstrates how satellite embeddings can be used to identify places with similar characteristics, even when they are geographically distant from one another. Rather than comparing areas based solely on their location, we use the numerical representations derived from satellite imagery to identify areas with similar visual and environmental characteristics. The following example illustrates how these similarities can be explored using the embedding data product, helping to find places that share similar characteristics within and beyond their immediate neighbourhood.
 
-Traditional spatial analysis often relies on geographic proximity. However, places that are geographically distant can share similar physical characteristics, while neighbouring areas can appear very different. In this context, semantic similarity refers to how alike two places are based on the information captured by the satellite image embeddings, rather than how close they are geographically. The embedding data product allows us to move beyond geographic distance and instead measure similarity in terms of the visual and environmental characteristics captured from satellite imagery.
+### Moving Beyond Geographic Proximity
+
+Traditional spatial analysis often relies on geographic proximity to compare places. However, places that are geographically distant can share similar physical characteristics, while neighbouring areas can appear very different. Satellite embeddings provide an alternative way to compare places based on the visual and environmental characteristics captured from satellite imagery. This concept is referred to as semantic similarity. In this context, semantic similarity refers to how alike two places are based on the information captured by the satellite image embeddings, rather than how close they are geographically. The embedding data product allows us to move beyond geographic distance and instead measure similarity in terms of the visual and environmental characteristics captured from satellite imagery.
 
 Embeddings can be viewed as locations within a semantic space, where places with similar visual and environmental characteristics are positioned close together, while more dissimilar places are further apart. This allows researchers to identify areas that "look alike" even when they are located in different parts of a city or country.
 
-### 4.2. Extracting Embedding Representations
+### Extracting Embedding Representations
 
 For the semantic similarity analysis, we only require the embedding variables. We therefore extract the 64 embedding dimensions from the full dataset for subsequent analysis. The geometry information is retained separately and is used later to visualise the results on a map.
 
@@ -125,9 +146,9 @@ To confirm that the embedding matrix has been created successfully, we display i
 embeddings.shape
 ```
 
-### 4.3. Finding Similar Places
+### Finding Similar Places
 
-To identify similar places, we use a nearest-neighbours algorithm. Rather than comparing every area with every other area, this algorithm searches the embedding space and identifies the locations with the most similar embedding values. These correspond to the most visually similar neighbourhoods for every LSOA based on embedding distance.
+To identify similar places, we use a nearest-neighbours algorithm. Rather than comparing every area with every other area, this algorithm searches the embedding space and identifies the locations with the most similar embedding representations. These represent neighbourhoods with similar characteristics based on the broader spatial and environmental information captured by the satellite embeddings, rather than visual appearance alone.
 
 ```{python}
 
@@ -146,10 +167,10 @@ dist, neigh = nn.kneighbors(embeddings)
 
 The model searches for LSOAs with the most similar embedding values. The output includes:
 
--   dist – stores that distances between each LSOA and its nearest neighbours.
--   neigh – the positions (indices) of the corresponding LSOA within the dataset. These are converted to LSOA codes in the next step to make the results easier to interpret.
+-   'dist' – stores that distances between each LSOA and its nearest neighbours.
+-   'neigh' – the positions (indices) of the corresponding LSOA within the dataset. These are converted to LSOA codes in the next step to make the results easier to interpret.
 
-### 4.4. Creating a Semantic Neighbour Table
+### Creating a Semantic Neighbour Table
 
 The nearest-neighbour algorithm returns the positions of similar areas within the dataset rather than their actual LSOA codes. To make the results easier to interpret, we convert these positional indices back into the corresponding geographic identifiers.
 
@@ -173,59 +194,125 @@ neigh_codes.loc["E01035718"]
 
 The output is a list of LSOA codes corresponding to areas whose satellite imagery exhibits similar visual characteristics. These similarities may reflect common patterns in urban form, green-space structure, building density, road networks, or other environmental features captured by the embeddings.
 
-### 4.5. Visualising Semantic Neighbours
+### Visualising Semantic Neighbours
 
 Having identified the nearest semantic neighbours, we can now examine whether these areas genuinely appear similar in satellite imagery. By visualising the reference neighbourhood alongside one of its nearest neighbours, we can assess how effectively the embedding representation captures meaningful characteristics of place.
 
-#### Example: Hyde Park Neighbourhood
+Example: Hyde Park Neighbourhood
 
 The following example selects the LSOA containing Hyde Park and identifies its most semantically similar areas using the embedding representation.
 
 ```{python}
-gdf.query(
-    'data_zone_code=="E01035718"'
-).geometry.explore()
+import matplotlib.pyplot as plt
+# Select the LSOA containing Hyde Park
+hyde_park = gdf.query(
+    'data_zone_code == "E01035718"'
+)
+
+# Create a static map
+fig, ax = plt.subplots(figsize=(7, 7))
+
+hyde_park.plot(
+    ax=ax,
+    color="forestgreen",
+    edgecolor="black",
+    linewidth=0.8
+)
+
+ax.set_title("LSOA containing Hyde Park")
+ax.set_axis_off()
+
+plt.tight_layout()
+plt.savefig(
+    "hyde_park_neighbourhood.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+plt.show()
 ```
 
-To visually assess the results, the reference area and one of its closest semantic neighbours are displayed side by side using satellite imagery. The basemap is therefore changed from the default map to high-resolution satellite imagery, making it easier to compare the physical characteristics of the two areas.
+To visually assess the results, the reference area and one of its closest semantic neighbours are displayed side by side using high-resolution satellite imagery. A satellite basemap (Esri World Imagery) is used to provide a consistent visual context for comparing the spatial and environmental characteristics of the two areas. This allows to explore whether similarities in the embedding representations are also reflected in observable features of the built and natural environment.
 
 ```{python}
-from IPython.display import display, HTML
+import matplotlib.pyplot as plt
+import contextily as ctx
 
-m1 = (
-    gdf
-    .query('data_zone_code=="E01035718"')
-    .geometry
-    .explore(
-        tiles='esriworldimagery',
-        color='#03CEA3',
-        zoom_control=False
-    )
+# Select the reference neighbourhood and its semantic neighbour
+area1 = (
+    gdf.query('data_zone_code == "E01035718"')
+    .to_crs(epsg=3857)
 )
 
-m2 = (
-    gdf
-    .query('data_zone_code=="E01004727"')
-    .geometry
-    .explore(
-        tiles='esriworldimagery',
-        color='#FF8F42',
-        zoom_control=False
-    )
+area2 = (
+    gdf.query('data_zone_code == "E01004727"')
+    .to_crs(epsg=3857)
 )
 
-# Side-by-side display
-display(HTML(
-    "<div style='display:flex'>" +
-    f"<div style='width:50%'>{m1._repr_html_()}</div>" +
-    f"<div style='width:50%'>{m2._repr_html_()}</div></div>"
-))
+# Define the colours for the two neighbourhoods
+colours = ["#03CEA3", "#FF8F42"]
+titles = ["Reference neighbourhood", "Semantic neighbour"]
+areas = [area1, area2]
+
+# Use a common map scale for both panels
+bounds = [area.total_bounds for area in areas]
+map_width = max(b[2] - b[0] for b in bounds)
+map_height = max(b[3] - b[1] for b in bounds)
+half_extent = max(map_width, map_height) * 0.65
+
+# Create side-by-side static maps
+fig, axes = plt.subplots(1, 2, figsize=(14, 7))
+
+for ax, area, colour, title in zip(
+    axes, areas, colours, titles
+):
+    # Plot the neighbourhood boundary
+    area.plot(
+        ax=ax,
+        facecolor="none",
+        edgecolor=colour,
+        linewidth=2.5,
+        zorder=2
+    )
+
+    # Centre the map on the neighbourhood
+    centroid = area.geometry.union_all().centroid
+
+    ax.set_xlim(
+        centroid.x - half_extent,
+        centroid.x + half_extent
+    )
+    ax.set_ylim(
+        centroid.y - half_extent,
+        centroid.y + half_extent
+    )
+
+    # Add Esri satellite imagery basemap
+    ctx.add_basemap(
+        ax,
+        source=ctx.providers.Esri.WorldImagery,
+        crs=area.crs,
+        attribution_size=6
+    )
+
+    ax.set_title(title, fontsize=13, pad=10)
+    ax.set_axis_off()
+
+plt.tight_layout()
+
+# Save a high-resolution static figure
+plt.savefig(
+    "semantic_neighbours_satellite_comparison.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.show()
 ```
-Comparing these neighbourhoods provides a visual assessment of the similarities identified through the embedding presentations. Although the areas may differ in their geographic location, their satellite imagery may reveal comparable patterns of urban form, vegetation, building density, or other environmental characteristics, supporting comparative assessments across different locations and providing evidence to inform place-based planning and policy interventions.
+Comparing these neighbourhoods provides a qualitative assessment of the similarities identified through the embedding presentations. The satellite imagery allows to examine whether these similarities are reflected in observable characteristics of the built and natural environment, such as urban form, vegetation patterns and building density. Although the neighbourhoods are geographically distinct, comparing their physical characteristics illustrates how satellite embeddings can identify places with similar environmental and spatial characteristics across dfferent locations.
 
-## 5. Use Case 2: Predicting Socioeconomic Outcomes
+## Use Case 2: Predicting Socioeconomic Outcomes
 
-### 5.1. From Exploration to Prediction
+### From Exploration to Prediction
 
 The previous example demonstrated how satellite image embeddings can be used to explore geographic space and identify places with similar visual and environemntal characteristics. In this section, we explore a different application: predictive modelling. Predictive modelling uses existing observations to learn relationships between variables and then applies those relationships to estimate outcomes for different locations.
 
@@ -240,19 +327,13 @@ This case demonstrates:
 -   Whether embeddings improve predictive performance.
 -   How predictive results can be interpreted spatially.
 
-### 5.2. Data Used for Prediction
+### Data Used for Prediction
 
-Two datasets are used in this analysis.
+This analysis combines two types of data: satellite image embeddings and socioeconomic information. The embedding dataset provides information about the visual characteristics of each small area, while the socioeconomic dataset provides indicators of deprivation and related area-level characteristics. Both datasets are linked at the LSOA level using geographic identifiers.
 
-#### Embedding Dataset
+The embedding dataset, introduced earlier in this chapter, contains 64 numerical embedding variables for each LSOA. These variables represent features learned from satellite imagery and are used as predictors in the analysis.
 
-The first dataset is the embedding dataset introduced earlier in this chapter. It provides a set of 64 embedding variables for each LSOA, representing the visual characteristics of the surrounding environment derived from satellite imagery.
-
-#### Socioeconomic Dataset
-
-The second dataset contains socioeconomic variables linked to each LSOA. These variables are commonly associated with socioeconomic deprivation and are used alongside the embeddings to develop the predictive models.
-
-This dataset includes:
+The socioeconomic dataset contains the Index of Multiple Deprivation (IMD) decile and additional area-level indicators. The IMD decile is used as the prediction target, while the other socioeconomic variables are used as predictors alongside the satellite embeddings. The variables included in this example are:
 
 | Variable | Description |
 |--------------------------------|----------------------------------------|
@@ -262,25 +343,33 @@ This dataset includes:
 | Population density per km | Population density |
 | Percent lone family household | Household structure |
 
-The Index of Multiple Deprivation (IMD) decile is used as the prediction target. IMD deciles group areas into ten categories, where lower deciles indicate higher levels of deprivation and higher deciles indicate lower levels of deprivation. More information on this dataset can be found [here.](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025/english-indices-of-deprivation-2025-statistical-release "English indices of deprivation 2025: statistical release")
+The IMD deciles group areas into ten categories, where lower deciles indicate higher levels of deprivation and higher deciles indicate lower levels of deprivation. In this analysis, the IMD decile is obtained from the English Indices of Deprivation 2025, published by the Ministry of Housing, Communities and Local Goverment (MHCLG). More information on this dataset can be found [here.](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025/english-indices-of-deprivation-2025-statistical-release "English indices of deprivation 2025: statistical release").
 
-### 5.3. Loading and Preparing the Data
+The embedding variables are obtained from the Book of Imagery satellite embedding data product, which provides annual small-area embedding data for the UK. The analytical CSV file used in the following examples is provided in the accompanying Book of Imagery repository, together with the code required to reproduce the analysis. These datasets are linked using the corresponding LSOA geographical codes. 
 
-Here, we load the socioeconomic dataset, which is provided as a CSV file. It contains the IMD deciles together with additional socioeconomic variables commonly associated with deprivation.
+### Loading and Preparing the Data
+
+For reproducibility, the socioeconomic dataset used in this example is provided as a CSV file in the accompanying Book of Imagery repository. Readers can obtain the file by downloading or cloning the repository and retaining its directory structure. Once the file is available locally, the dataset can be loaded using the following code:
 
 ```{python}
-# Load socioeconomic data
+# Load the socioeconomic dataset
 df = pd.read_csv("datasets/Socioeconomic.csv")
 ```
 
 The first few records are displayed to inspect the structure of the dataset and confirm that it has been loaded correctly.
 
 ```{python}
-# Display first 10 records
-df.head()
+# Display a compact preview of the dataset
+print(
+    df.head(5).to_string(
+        index=False,
+        max_cols=5,
+        line_width=90
+    )
+)
 ```
 
-### 5.4. Combine Socioeconomic and Embedding Data
+### Combine Socioeconomic and Embedding Data
 
 To develop the predictive model, the socioeconomic data is linked to the embedding dataset using the common LSOA identifier *LSOA21CD*. This combines the embedding variables and socioeconomic variables for each area into a single dataset.
 
@@ -301,7 +390,7 @@ gdf2.head()
 
 The resulting dataset forms the basis of the predictive modelling analysis, combining the embedding variables, socioeconomic variables, deprivation target variable, and spatial geometry within a single data structure.
 
-### 5.5. Explore the Spatial Distribution of Deprivation
+### Explore the Spatial Distribution of Deprivation
 
 Before building a predictive model, it is useful to visualise the variable we wish to predict. Mapping the IMD deciles helps reveal how deprivation varies across London and provides a useful spatial context for interpreting the modelling results. Patterns that may be difficult to identify in a table often become much clearer when displayed on a map.
 
@@ -352,27 +441,74 @@ m
 
 The map provides an interactive overview of deprivation across London. Users can zoom to different areas, inspect individual LSOAs, and explore the spatial distribution of IMD deciles through the interactive map and tooltips. This provides an important spatial context before evaluating the predictive models developed in the following parts.
 
-### 5.6. Building a Baseline Model to Predict IMD Using Only Socioeconomic Variables
+### Building a Baseline Model to Predict IMD Using Only Socioeconomic Variables
 
-The first model uses only socioeconomic variables. This provides a baseline against which embedding variables can later be assessed. The model includes, educational attainment, health status, population density, and household structure.
+The first model uses only socioeconomic variables. This provides a baseline against which embedding variables can later be assessed. The predictors represent four dimensions of characteristics: educational attainment, health status, population density, and household structure.
 
-A Random Forest classifier is used because it can model complex, non-linear relationships and interactions between variables without requiring strong assumptions about the underlying data.
+A Random Forest classifier is used to model the relationship between these socioeconomic characteristics and neighbourhood deprivation. The classifier combines predictions from an ensemble of decision trees, allowing it to capture potentionally complex, non-linear relationships between the input variables and deprivation categories. The modelling process involves splitting the data into training and testing subsets, fitting the classifier using the training subset, and evaluating its predictions on the held-out test subset. This provides an assessment of how well socioeconomic characteristics alone can distinguish between neighbourhoods with different levels of deprivation.
 
 ```{python}
-# Train a classifier to predict IMD decile using selected socioeconomic predictors
-results_socio = run_rf_classifier(
-    data=gdf2,
-    y_col="IMD_decile",
-    x_cols=[
-        "Percent no qualifications 16 and over",
-        "Percent bad and very bad health",
-        "Population density per km",
-        "Percent lone family household",
-    ],
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+import pandas as pd
+
+# Define socioeconomic predictors and target
+features = [
+    "Percent no qualifications 16 and over",
+    "Percent bad and very bad health",
+    "Population density per km",
+    "Percent lone family household",
+]
+
+target = "IMD_decile"
+
+# Prepare the modelling dataset
+model_data = gdf2[[target] + features].dropna()
+
+X = model_data[features]
+
+# Encode IMD deciles as ordered integer labels
+y_cat = pd.Categorical(
+    model_data[target],
+    ordered=True
 )
+y = pd.Series(y_cat.codes + 1, index=model_data.index)
+
+# Split into training (80%) and testing (20%) subsets
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+# Initialise and train the Random Forest classifier
+rf_model = RandomForestClassifier(
+    n_estimators=500,
+    random_state=42,
+    n_jobs=-1,
+    class_weight="balanced"
+)
+
+rf_model.fit(X_train, y_train)
+
+# Predict IMD deciles for the test subset
+y_pred = rf_model.predict(X_test)
+
+# Evaluate predictive performance
+accuracy = accuracy_score(y_test, y_pred)
+
+mae = (
+    pd.Series(y_pred, index=y_test.index) - y_test
+).abs().mean()
+
+print(f"Test accuracy: {accuracy:.3f}")
+print(f"Mean absolute label error: {mae:.2f}")
 ```
 
-### 5.7. Predicting IMD Using Embedding Variables Only
+### Predicting IMD Using Embedding Variables Only
 
 This model investigates whether the embedding variables alone capture useful information for predicting socioeconomic deprivation. Only the embedding variables derived from satellite imagery are used as predictors, no socioeconomic variables are included. This allows us to evaluate the predictive value of the embedding representation using satellite imagery alone.
 
@@ -392,7 +528,11 @@ results = run_rf_classifier(
 )
 ```
 
-### 5.8. Predicting IMD Using Combined Information
+The embedding-only model achieved an accuracy of 0.198 and a mean absolute label error of 1.96 on the test dataset. This indicates that the satellite-derived embedding variables contain information relevant to the spatial distribution of socioeconomic deprivation. The accuracy shows how often the model correctly identifies an LSOA's IMD decile, while the mean absolute label error indicates how far its predictions differ from the observed deciles, on average.
+
+These results provide an initial assessment of the predictive information captured by the satellite embeddings without incorporating explicitly defined socioeconomic variables. The extent to which this information contributes additional predictive value can be examined by comparing the results with those from the socioeconomic-only and combined models.
+
+### Predicting IMD Using Combined Information
 
 Embeddings are not intended to replace conventional socioeconomic datasets. Instead, they are designed to complement existing sources of information by capturing characteristics of places that may not be fully represented by traditional variables. The previous analysis examined the predictive value of socioeconomic variables and satellite image embeddings, separately. We here investigate whether combining them can improve the prediction of area-level deprivation.
 
@@ -425,27 +565,22 @@ results = run_rf_classifier(
 ```
 The resulting model allows us to assess whether satellite-derived embedding representations provide complementary predictive information when used alongside conventional socioeconomic variables. Its performance is compared with the two individual models in the following parts.
 
-### 5.9. Comparing Model Performance
+### Comparing Model Performance
 
-Three models use different sets of predictors have now been created:
-
-| Model   | Predictors                           |
-|---------|--------------------------------------|
-| Model 1 | Socioeconomic variables only         |
-| Model 2 | Embeddings only                      |
-| Model 3 | Socioeconomic variables + embeddings |
-
-We now compare the predictive performance of the created models, and their predictive results are shown below.
+Three models are compared to assess the predictive contribution of satellite-derived embeddings. The first model uses socioeconomic variables only, the second uses the 64 embedding variables only, and the third combines both sets of predictors. Their predictive performance is summarised below:
 
 | Model              | Accuracy | Mean Absolute Error |
 |--------------------|----------|---------------------|
 | Socioeconomic only | 0.273    | 1.41                |
-| Embeddings only    | 0.197    | 1.94                |
-| Combined model     | 0.338    | 1.11                |
+| Embeddings only    | 0.198    | 1.96                |
+| Combined model     | 0.345    | 1.12                |
 
-#### **Interpretation**
+The results show that the socioeconomic-only model achieves an accuracy of 0.273 and a mean absolute error of 1.41, while the embeddings-only model achieves an accuracy of 0.198 and a mean absolute error of 1.96. This indicates that, when used independently, the embedding variables provide some predictive information about IMD deciles, although their predictive performance is lower than that of the socioeconomic variables.
 
-Several important findings from this comparison emerge:
+The combined model achieves the highest accuracy and the lowest mean absolute error among the three models. This improvement suggests that satellite-derived embeddings provide additional predictive information when used alongside conventional socioeconomic indicators. The results therefore highlight the potential value of combining satellite-derived representations of neighbourhood environments with existing socioeconomic data when predicting patterns of deprivation.
+
+
+The results highlight several important findings:
 
 1.  The embedding variables alone demonstrate predictive value, indicating that the satellite imagery captures information associated with socioeconomic deprivation.
 
@@ -455,7 +590,7 @@ Several important findings from this comparison emerge:
 
 Together, these findings demonstrate that the embedding data product provides complementary information that is not fully captured by conventional socioeconomic datasets. Rather than replacing existing data sources, the embeddings enhance predictive performance when used alongside them.
 
-### 5.10. Understanding Which Variables Matter
+### Understanding Which Variables Matter
 
 In addition to making predictions, Random Forest models provide information about the relative importance of each predictor. Examining feature importance helps identify which variables contribute most strongly to predicting deprivation and provides insight into how the model reaches its predictions.
 
@@ -471,51 +606,11 @@ plot_feature_importance(
 
 The resulting figure shows that both socioeconomic variables and embedding variables contribute to predictive performance. The presence of embedding variables among the most important predictors indicates that the embedding representation captures information relevant to socioeconomic deprivation.
 
-### 5.11. Visual Analytics and Spatial Interpretation - side by side
+### Visualising Deprivation and Socioeconomic Characteristics
 
-Visualising deprivation alongside predictor variables provides additional insight into the spatial patterns captured by the model and helps interpret the relationships between variables.
+Visualising deprivation alongside socioeconomic predictor variables provides an additional perspective on the geographical patterns captured by the predictive model. While model performance metrics and feature importance indicate how well the predictors explain deprivation, spatial visualisation helps reveal where these characteristics occur and how their distributions vary across areas.
 
-The following examples compare IMD deciles with one of the socioeconomic variables using three commonly used map classification methods.
-
-#### **Quantile Classification**
-
-Quantile classification places an equal number of areas into each class, making it useful for comparing the relative ranking of values across the study area.
-
-```{python}
-
-# Visualise IMD deciles alongside a socioeconomic variable
-# Both variables are displayed using 10 quantile-based classes for comparability
-show_two_maps_side_by_side(
-    gdf2,
-    left_var="IMD_decile",                        # Deprivation (target variable)
-    right_var="Percent no qualifications 16 and over",  # Socioeconomic predictor
-    tooltip_cols=("LSOA21CD", "LSOA21NM"),        # Information shown on hover
-    scheme="quantile",                            # Classification method
-    k=10,                                         # Number of classes
-)
-```
-
-#### **Equal Interval Classification**
-
-Equal interval classification divides the data range into classes of equal width, making it easier to compare absolute differences between areas.
-
-```{python}
-
-# Visualise IMD deciles alongside a socioeconomic variable
-# Values are grouped into 10 equal-width intervals for comparison
-show_two_maps_side_by_side(
-    gdf2,
-    left_var="IMD_decile",                         # Deprivation (target variable)
-    right_var="Percent no qualifications 16 and over",  # Socioeconomic predictor
-    scheme="equal",                                # Equal-interval classification
-    k=10,                                          # Number of classes
-    tooltip_cols=("LSOA21NM",),                    # Information shown on hover
-)
-```
-
-#### **Natural Breaks**
-
-Natural breaks (Jenks) classification identifies groups that occur naturally within the data and is often useful for highlighting underlying spatial patterns when the data are unevenly distributed.
+The following example compares IMD deciles with the percentage of people aged 16 and over with no qualifications. Both variables are visualised using Natural Breaks (Jenks) classification, which identifies groups based on the distribution of the data and helps highlight spatial variations across London.
 
 ```{python}
 
@@ -532,61 +627,39 @@ show_two_maps_side_by_side(
 )
 ```
 
-Together, these visualisations complement the predictive modelling results by showing how deprivation and its associated variables are distributed geographically. They provide an additional layer of interpretation that cannot be obtained from model performance statistics alone.
+Comparing the two maps allows users to explore the geographical relationship between overall deprivation and educational disadvantage. Areas with higher levels of deprivation may also exhibit higher proportions of people without formal qualifications, suggesting a spatial association between these characteristics. However, their distributions may not always coincide, highlighting geographical differences that may not be apparent from statistical summaries alone.
 
-### 5.12 Key Takeaways
+This spatial perspective complements the predictive modelling results by showing how deprivation and its associated socioeconomic characteristics are distributed across different areas. It also helps identify areas for further investigation and provides additional context for interpreting the relationships captured by the model.
 
-This predictive modelling example demonstrates the practical value of satellite image embedding data product that can support predictive modelling without requiring additional image processing or feature engineering.
+### Key Takeaways
 
-The analysis shows that:
+This predictive modelling example demonstrates the practical value of the satellite embedding data product for socioeconomic analysis. The results indicate that satellite image embeddings capture information associated with socioeconomic conditions and can be incorporated directly into standard machine-learning workflows without requiring additional image processing or feature engineering. Although the embeddings alone achieve lower predictive performance than the conventional socioeconomic variables, combining both sources of information improves predictive accuracy and reduces prediction errors. This suggests that embeddings provide complementary information that can enhance the analysis of socioeconomic deprivation when used alongside existing datasets.
 
--   satellite image embeddings capture information associated with socioeconomic conditions;
+The analysis also highlights the importance of spatial visualisation in interpreting predictive modelling results. By examining the geographical distribution of deprivation alongside relevant predictor variables, users can gain further insight into spatial patterns and relationships that may not be apparent from model performance statistics alone. Overall, these examples demonstrate the value of the embedding data product as a reusable representation of place that can support multiple analytical tasks, from exploratory spatial analysis to predictive modelling, using the same underlying dataset.
 
-<!-- -->
 
--   the embedding variables can be used directly within standard machine-learning workflows;
+## Opportunities and Limitations
 
--   embeddings provide complementary information for improving predictive performance when combined with conventional socioeconomic datasets; and
+The examples presented in this chapter illustrate how the embedding data product can support both exploratory and predictive forms of spatial analysis. By transforming satellite imagery into compact numerical representations, embeddings provide a flexible way to describe places that can be integrated into standard analytical workflows.
 
--   spatial visualisation remains an important tool for interpreting model outputs and understanding geographic patterns.
+One of the key advantages of the embedding data product is its reusability. Traditional remote sensing approaches often require researchers to design task-specific variables, such as vegetation indices, land-cover maps, or manually derived image features. In contrast, a single embedding representation can support a range of analytical applications without requiring new feature extraction for each task. As demonstrated in this chapter, the same embeddings were first used to identify semantically similar places and then reused to predict socioeconomic outcomes. This flexibility reduces the amount of data preparation required and makes satellite imagery more accessible to users without specialist expertise in remote sensing.
 
-Overall, the examples in this chapter demonstrate the central value of the embedding data product: a reusable representation of place that supports multiple analytical tasks, from exploratory analysis to predictive modelling, using the same underlying embedding dataset.
+Beyond these examples, embeddings can support the identification of similar places beyond geographic proximity, the exploration of patterns in urban form and land use, and predictive modelling of social, environmental, and economic indicators. They can also facilitate the integration of Earth observation data into conventional statistical workflows and enable analysis across cities, regions, and countries. By providing a consistent representation of places across extensive geographic areas, embeddings offer opportunities for investigating spatial patterns at scales that may be difficult to achieve using manually derived indicators alone. Their combination of reusability, scalability, and flexibility makes them potentially valuable for a wide range of research and policy applications.
 
-## 6. Opportunities and Limitations
+Despite these opportunities, the embedding data product should be viewed as a complement to, rather than a replacement for, conventional spatial and socioeconomic data. One important consideration is interpretability. Individual embedding variables do not correspond directly to observable physical characteristics such as vegetation cover, building density, or road length. Instead, information is distributed across multiple variables, making it difficult to assign a straightforward meaning to any single variable.
 
-The examples presented in this chapter illustrate how the embedding data product can support both exploratory and predictive forms of spatial analysis. By transforming imagery into compact numerical representations, embeddings provide a flexible way to describe places that can be integrated into standard analytical workflows.
+The predictive examples presented in this chapter also highlight the distinction between association and causation. Although satellite image embeddings can capture patterns associated with socioeconomic conditions, predictive relationships do not necessarily indicate causal relationships. Rather, imagery may reflect environmental and urban characteristics that are associated with wider socioeconomic processes.
 
-### 6.1. Opportunities
+The quality of embedding-based analysis is also influenced by the quality of the underlying imagery and the embedding model used to generate the representations. Differences in image sources, spatial resolutions, acquisition dates, or model architectures may lead to variations in the resulting embeddings, which should be considered when comparing results across locations or time periods.
 
-One of the most important advantages of the embedding data product is its reusability. Traditional remote sensing approaches often require researchers to design task-specific variables, such as vegetation indices, land-cover maps, or manually derived image features. In contrast, a single embedding representation can support many different applications without requiring new feature extraction for each task.
+Furthermore, the usefulness of embeddings depends on the analytical question being addressed. As general-purpose representations of place, they are not optimised for any single application. In some contexts, they may provide substantial additional information, while in others, conventional variables may already capture much of the variation relevant to the analysis.
 
-As demonstrated in this chapter, the same embeddings were first used to identify semantically similar places and then reused to predict socioeconomic outcomes. This ability to support multiple analytical tasks from a common representation reduces the amount of data preparation required and makes imagery more accessible to users without specialist expertise in remote sensing.
+These considerations are also relevant to the use of embeddings in policy and decision-making. Embeddings can help identify areas with similar environmental and built characteristics, highlight neighbourhoods for further investigation, and provide additional evidence to inform place-based planning and resource allocation. Their contribution is likely to be most valuable when interpreted alongside complementary information, such as socioeconomic indicators and other relevant local evidence. Combining these sources can provide a more comprehensive understanding of places and help inform decisions, while recognising that the appropriate evidence will depend on the specific policy context.
 
-Embeddings also provide opportunities for:
+Embeddings are best viewed as complementary sources of information that can enrich existing analytical approaches rather than replace them. Their main strength lies in providing a reusable representation of place that can support a range of analytical tasks using the same underlying satellite imagery.
 
--   Identifying similar places beyond geographic proximity;
--   Exploring patterns of urban form and land use;
--   Supporting predictive modelling of social, environmental, and economic indicators;
--   Integrating earth observation data into conventional statistical workflows;
--   Enabling large-scale analysis across cities, regions, and countries.
 
-Because embeddings can be generated consistently across extensive geographic areas, they offer a scalable framework for analysing spatial patterns in a way that is difficult to achieve using traditional manually derived indicators. This combination of reusability, scalability, and flexibility makes the embedding data product well suited to a wide range of research and policy applications.
-
-### 6.2. Limitations
-
-Despite their potential, the embedding data product should not be viewed as a complete replacement for conventional spatial and socioeconomic data. A key limitation is interpretability. Individual embedding variables do not correspond directly to observable physical characteristics such as vegetation cover, building density, or road length. Instead, information is distributed across many variables, making it difficult to assign a simple meaning to any single variable.
-
-The predictive examples presented in this chapter also highlight an important consideration: embeddings capture patterns and associations rather than causal relationships. A strong predictive relationship between imagery and deprivation does not necessarily imply that visual characteristics cause deprivation. Rather, the imagery may reflect environmental and urban conditions that are associated with broader socioeconomic processes.
-
-The quality of embedding-based analysis is also influenced by the quality of the underlying imagery and the embedding model used to generate the representations. Different image sources, resolutions, acquisition dates, or model architectures may lead to different embedding characteristics.
-
-Finally, the usefulness of embeddings depends on the analytical question being addressed. Because the embeddings are designed as general-purpose representations of place, they are not optimised for any single application. In some applications, they may provide substantial additional information, while in others traditional variables may already explain most of the variation of interest.
-
-These limitations have important implications for policy and decision-making. Embeddings can help identify areas with similar environmental and built characteristics, highlight neighbourhoods for further investigation, and provide additional evidence to support place-based planning and resource allocation. However, they should not be used without additional data sources to determine policy priorities, allocate resources, or just interventions. Such decisions require consideration of complementary data sources such as socioeconomic indicators and other relevant evidence. 
-
-For these reasons, embeddings are best viewed as complementary sources of information that can enrich existing analytical approaches rather than replace them. Their greatest strength lies in providing a reusable representation of place that can support a wide range of analytical tasks using the same underlying satellite imagery.
-
-## 7. Conclusions
+## Conclusions
 
 This chapter has demonstrated how the embedding data product can be used as a general-purpose representation of geographic space. Unlike traditional remote sensing products that are often designed for a specific application, embeddings provide a flexible description of places that can be reused across multiple analytical tasks. We illustrated this principle through two complementary examples.
 
