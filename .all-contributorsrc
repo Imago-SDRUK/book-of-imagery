@@ -91,6 +91,83 @@
       "contributions": [
         "doc"
       ]
+    },
+    {
+      "login": "Munazaa",
+      "name": "Munazza Usmani",
+      "avatar_url": "https://github.com/Munazaa.png",
+      "profile": "https://github.com/Munazaa",
+      "contributions": [
+        "content",
+        "design",
+        "review"
+      ]
+    },
+    {
+      "login": "carmen-cabrera",
+      "name": "Carmen Cabrera",
+      "avatar_url": "https://github.com/carmen-cabrera.png",
+      "profile": "https://github.com/carmen-cabrera",
+      "contributions": [
+        "content"
+      ]
+    },
+    {
+      "login": "marineoilspillimagesegmentation",
+      "name": "Fang Chen",
+      "avatar_url": "https://github.com/marineoilspillimagesegmentation.png",
+      "profile": "https://github.com/marineoilspillimagesegmentation",
+      "contributions": [
+        "content",
+        "review"
+      ]
+    },
+    {
+      "login": "rsfrankl",
+      "name": "Rachel Franklin",
+      "avatar_url": "https://github.com/rsfrankl.png",
+      "profile": "https://github.com/rsfrankl",
+      "contributions": [
+        "review"
+      ]
+    },
+    {
+      "login": "ecradoux",
+      "name": "Emma Radoux",
+      "avatar_url": "https://github.com/ecradoux.png",
+      "profile": "https://github.com/ecradoux",
+      "contributions": [
+        "bug"
+      ]
+    },
+    {
+      "login": "vwvbrand",
+      "name": "Vitaly Kryukov",
+      "avatar_url": "https://github.com/vwvbrand.png",
+      "profile": "https://github.com/vwvbrand",
+      "contributions": [
+        "content",
+        "review"
+      ]
+    },
+    {
+      "login": "JonElsey",
+      "name": "Jon Elsey",
+      "avatar_url": "https://github.com/JonElsey.png",
+      "profile": "https://github.com/JonElsey",
+      "contributions": [
+        "doc",
+        "review"
+      ]
+    },
+    {
+      "login": "behzad89",
+      "name": "Behzad Valipour Shokouhi",
+      "avatar_url": "https://github.com/behzad89.png",
+      "profile": "https://github.com/behzad89",
+      "contributions": [
+        "review"
+      ]
     }
   ],
   "contributorsPerLine": 7,

@@ -32,6 +32,8 @@ See the [emoji key](https://allcontributors.org/docs/en/emoji-key) for available
 
 Thank you for helping us build open & collaborative open source with Imago!
 
+We also thank **Brigid Bell** for reviewing the technical embeddings chapter and **Grace Gorton** for contributing to the book.
+
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
@@ -48,6 +50,16 @@ Thank you for helping us build open & collaborative open source with Imago!
     </tr>
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://www.ncl.ac.uk/engineering/staff/profile/maria-valasiapeppa.html#background"><img src="https://avatars.githubusercontent.com/u/10121324?v=4?s=100" width="100px;" alt="Maria Valasia Peppa"/><br /><sub><b>Maria Valasia Peppa</b></sub></a><br /><a href="https://github.com/Imago-SDRUK/book-of-imagery/commits?author=mvpeppa" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Munazaa"><img src="https://github.com/Munazaa.png?s=100" width="100px;" alt="Munazza Usmani"/><br /><sub><b>Munazza Usmani</b></sub></a><br /><a href="#content-Munazaa" title="Content">🖋</a> <a href="#design-Munazaa" title="Design">🎨</a> <a href="https://github.com/Imago-SDRUK/book-of-imagery/pulls?q=is%3Apr+reviewed-by%3AMunazaa" title="Reviewed Pull Requests">👀</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/carmen-cabrera"><img src="https://github.com/carmen-cabrera.png?s=100" width="100px;" alt="Carmen Cabrera"/><br /><sub><b>Carmen Cabrera</b></sub></a><br /><a href="#content-carmen-cabrera" title="Content">🖋</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/marineoilspillimagesegmentation"><img src="https://github.com/marineoilspillimagesegmentation.png?s=100" width="100px;" alt="Fang Chen"/><br /><sub><b>Fang Chen</b></sub></a><br /><a href="#content-marineoilspillimagesegmentation" title="Content">🖋</a> <a href="https://github.com/Imago-SDRUK/book-of-imagery/pulls?q=is%3Apr+reviewed-by%3Amarineoilspillimagesegmentation" title="Reviewed Pull Requests">👀</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/rsfrankl"><img src="https://github.com/rsfrankl.png?s=100" width="100px;" alt="Rachel Franklin"/><br /><sub><b>Rachel Franklin</b></sub></a><br /><a href="https://github.com/Imago-SDRUK/book-of-imagery/pulls?q=is%3Apr+reviewed-by%3Arsfrankl" title="Reviewed Pull Requests">👀</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/ecradoux"><img src="https://github.com/ecradoux.png?s=100" width="100px;" alt="Emma Radoux"/><br /><sub><b>Emma Radoux</b></sub></a><br /><a href="https://github.com/Imago-SDRUK/book-of-imagery/issues?q=is%3Aissue+author%3Aecradoux" title="Bug reports">🐛</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/vwvbrand"><img src="https://github.com/vwvbrand.png?s=100" width="100px;" alt="Vitaly Kryukov"/><br /><sub><b>Vitaly Kryukov</b></sub></a><br /><a href="#content-vwvbrand" title="Content">🖋</a> <a href="https://github.com/Imago-SDRUK/book-of-imagery/pulls?q=is%3Apr+reviewed-by%3Avwvbrand" title="Reviewed Pull Requests">👀</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/JonElsey"><img src="https://github.com/JonElsey.png?s=100" width="100px;" alt="Jon Elsey"/><br /><sub><b>Jon Elsey</b></sub></a><br /><a href="https://github.com/Imago-SDRUK/book-of-imagery/commits?author=JonElsey" title="Documentation">📖</a> <a href="https://github.com/Imago-SDRUK/book-of-imagery/pulls?q=is%3Apr+reviewed-by%3AJonElsey" title="Reviewed Pull Requests">👀</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/behzad89"><img src="https://github.com/behzad89.png?s=100" width="100px;" alt="Behzad Valipour Shokouhi"/><br /><sub><b>Behzad Valipour Shokouhi</b></sub></a><br /><a href="https://github.com/Imago-SDRUK/book-of-imagery/pulls?q=is%3Apr+reviewed-by%3Abehzad89" title="Reviewed Pull Requests">👀</a></td>
     </tr>
   </tbody>
 </table>
