@@ -1,4 +1,4 @@
-# EXHALE: Exposure to Hazards using Activity, Location and Environment --- Static Air Pollution Exposure Indicators {#sec-exhale-static}
+# EXHALE: Exposure to Hazards using Activity, Location and Environment {#sec-exhale-static}
 
 
 ## Motivation and context
