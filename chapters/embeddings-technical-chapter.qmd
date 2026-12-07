@@ -397,46 +397,30 @@ Before building a predictive model, it is useful to visualise the variable we wi
 The following code creates an interactive web map showing the spatial distribution of IMD deciles across London.
 
 ```{python}
+import matplotlib.pyplot as plt
 
-# Add reference points (Name, latitude, longitude)
-# These provide spatial context and help orient the map
-pois = """
-"Westminster", 51.4975, -0.1357
-"City of London", 51.5155, -0.0922
-"Canary Wharf", 51.5054, -0.0235
-"King's Cross", 51.5308, -0.1238
-"Heathrow Airport", 51.4700, -0.4543
-"WE ARE HERE :)", 51.4962, -0.1298
-"""
+fig, ax = plt.subplots(figsize=(10, 8))
 
-# Ensure the GeoDataFrame has a coordinate reference system (CRS)
-# Use EPSG:4326 only if the coordinates are already longitude/latitude
-if gdf2.crs is None:
-    gdf2 = gdf2.set_crs(epsg=4326)
-
-# Create interactive map
-# Visualises IMD deciles across LSOAs with tooltips and optional basemaps
-m = make_webmap_general(
-    focus_gdf=gdf2,
-    focus_col="IMD_decile",
-    focus_name="LSOA IMD Deciles",
-    focus_tooltip_cols=("LSOA21CD", "LSOA21NM", "IMD_decile"),
-    focus_categorical=True,
-    focus_legend=True,
-    focus_cmap="YlOrRd_r",
-    focus_style_kwds={
-        "fillOpacity": 0.6,
-        "weight": 0.2,
-        "color": "black",
+gdf2.plot(
+    column="IMD_decile",
+    cmap="YlOrRd_r",
+    categorical=True,
+    legend=True,
+    ax=ax,
+    edgecolor="black",
+    linewidth=0.2,
+    legend_kwds={
+        "title": "IMD decile",
+        "loc": "lower right",
+        "fontsize": 8,
     },
-    context_gdf=None,
-    pois=pois,
-    fit_to="focus",
-    zoom_start=10,
 )
 
-# Display the map
-m
+ax.set_axis_off()
+ax.set_title("LSOA IMD Deciles — London")
+
+plt.tight_layout()
+plt.show()
 ```
 
 The map provides an interactive overview of deprivation across London. Users can zoom to different areas, inspect individual LSOAs, and explore the spatial distribution of IMD deciles through the interactive map and tooltips. This provides an important spatial context before evaluating the predictive models developed in the following parts.
@@ -528,7 +512,7 @@ results = run_rf_classifier(
 )
 ```
 
-The embedding-only model achieved an accuracy of 0.198 and a mean absolute label error of 1.96 on the test dataset. This indicates that the satellite-derived embedding variables contain information relevant to the spatial distribution of socioeconomic deprivation. The accuracy shows how often the model correctly identifies an LSOA's IMD decile, while the mean absolute label error indicates how far its predictions differ from the observed deciles, on average.
+The embedding-only model achieved an accuracy of 0.197 and a mean absolute label error of 1.94 on the test dataset. This indicates that the satellite-derived embedding variables contain information relevant to the spatial distribution of socioeconomic deprivation. The accuracy shows how often the model correctly identifies an LSOA's IMD decile, while the mean absolute label error indicates how far its predictions differ from the observed deciles, on average.
 
 These results provide an initial assessment of the predictive information captured by the satellite embeddings without incorporating explicitly defined socioeconomic variables. The extent to which this information contributes additional predictive value can be examined by comparing the results with those from the socioeconomic-only and combined models.
 
@@ -571,9 +555,9 @@ Three models are compared to assess the predictive contribution of satellite-der
 
 | Model              | Accuracy | Mean Absolute Error |
 |--------------------|----------|---------------------|
-| Socioeconomic only | 0.273    | 1.41                |
-| Embeddings only    | 0.198    | 1.96                |
-| Combined model     | 0.345    | 1.12                |
+| Socioeconomic only | 0.276    | 1.42                |
+| Embeddings only    | 0.197    | 1.94                |
+| Combined model     | 0.338    | 1.11                |
 
 The results show that the socioeconomic-only model achieves an accuracy of 0.273 and a mean absolute error of 1.41, while the embeddings-only model achieves an accuracy of 0.198 and a mean absolute error of 1.96. This indicates that, when used independently, the embedding variables provide some predictive information about IMD deciles, although their predictive performance is lower than that of the socioeconomic variables.
 
@@ -614,17 +598,44 @@ The following example compares IMD deciles with the percentage of people aged 16
 
 ```{python}
 
-# Visualise IMD deciles alongside a socioeconomic variable
-# Values are grouped using natural breaks (Jenks), which highlight
-# inherent groupings in the data
-show_two_maps_side_by_side(
-    gdf2,
-    left_var="IMD_decile",                         # Deprivation (target variable)
-    right_var="Percent no qualifications 16 and over",  # Socioeconomic predictor
-    scheme="natural",                              # Natural breaks (Jenks)
-    k=10,                                          # Number of classes
-    tooltip_cols=("LSOA21NM",),                    # Information shown on hover
+import matplotlib.pyplot as plt
+
+fig, axes = plt.subplots(1, 2, figsize=(14, 7))
+
+# Map 1: IMD deprivation deciles
+gdf2.plot(
+    column="IMD_decile",
+    scheme="naturalbreaks",
+    k=10,
+    cmap="YlOrRd_r",
+    legend=True,
+    ax=axes[0],
+    edgecolor="black",
+    linewidth=0.1,
+    legend_kwds={"title": "IMD decile"}
 )
+
+axes[0].set_title("Index of Multiple Deprivation")
+axes[0].set_axis_off()
+
+# Map 2: Percentage of adults with no qualifications
+gdf2.plot(
+    column="Percent no qualifications 16 and over",
+    scheme="naturalbreaks",
+    k=10,
+    cmap="viridis",
+    legend=True,
+    ax=axes[1],
+    edgecolor="black",
+    linewidth=0.1,
+    legend_kwds={"title": "Percentage (%)"}
+)
+
+axes[1].set_title("Adults with no qualifications")
+axes[1].set_axis_off()
+
+plt.tight_layout()
+plt.show()
 ```
 
 Comparing the two maps allows users to explore the geographical relationship between overall deprivation and educational disadvantage. Areas with higher levels of deprivation may also exhibit higher proportions of people without formal qualifications, suggesting a spatial association between these characteristics. However, their distributions may not always coincide, highlighting geographical differences that may not be apparent from statistical summaries alone.
